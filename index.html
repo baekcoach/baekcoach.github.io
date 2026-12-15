@@ -281,7 +281,8 @@ function faqHome(){
     return `<div class="ask">지금 뭐 하다가 막혔어요? 👇</div><div class="askd">막힌 곳을 누르면 그 단계 질문만 모아서 보여드려요.</div><div class="stages">` + ST.map(s=>`<button class="stage" type="button" data-s="${s.id}"><span class="se">${s.e}</span><span class="st">${esc(s.t)}</span><span class="sd">${esc(s.d)}</span></button>`).join('') + `</div><div class="sec">🔥 다른 분들이 제일 많이 물어본 질문</div>` + top.map(it=>faqCard(it,'',false)).join('');
   }
   const s = ST.find(x=>x.id===stage), [label, vf] = s.views[sub] || s.views[0];
-  const list = FAQ.filter(vf);
+  const ord = it => { const k = s.cats.findIndex(([n]) => n===catKey(it.cat)); return k<0 ? 99 : k; };
+  const list = FAQ.filter(vf).map((it,i)=>[it,i]).sort((a,b)=> ord(a[0])-ord(b[0]) || a[1]-b[1]).map(x=>x[0]);
   const subs = s.views.length>1 ? `<div class="askd" style="margin-top:8px">어디서요? 하나 골라 보세요 👇</div><div class="subs">` + s.views.map(([l],n)=>`<button class="sub${n===sub?' on':''}" type="button" data-n="${n}">${esc(l)}</button>`).join('') + `</div>` : '';
   const extra = s.id==='etc' ? `<button class="back wide" type="button" data-tab="post">📚 강의 다시보기·PPT·카페 자료 보러 가기</button>` : '';
   return `<button class="back" type="button">← 처음으로</button><div class="stitle">${s.e} ${esc(s.t)}</div>` + subs + `<div class="sec">${esc(label)} <small>${list.length}개</small></div>` + list.map(it=>faqCard(it,'',false)).join('') + extra + `<button class="back wide" type="button">← 처음으로 (다른 곳에서 막혔어요)</button>`;
