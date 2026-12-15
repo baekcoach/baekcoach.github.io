@@ -226,11 +226,11 @@ const GORDER = ['강의 다시보기 (VOD)','PPT · 수업자료','과제 안내
 const POST_CHIPS = [['lec:1강','1강'],['lec:2강','2강'],['lec:3강','3강'],['lec:4강','4강'],['lec:5강','5강'],['lec:특강','특강·여행·세무'],['g:수강생 자료실','🧰 수강생 자료실'],['g:왕초보 자료실','🐣 왕초보 자료실'],['g:안내 · 공지','📌 안내·공지']];
 /* 쉬운 찾기: 막힌 곳 버튼으로 고르기 (카테고리 이름으로 자동 연결, 새 카테고리는 마지막 칸에 자동으로 들어감) */
 const ST = [
-  {id:'start', e:'🐣', t:'처음 시작 · 계정 만들기', d:'가입 순서, 인스타·구글·페북 계정', cats:[['계정 만들기 · 세팅','계정 만들기'],['페이스북','페이스북'],['계정 안전','계정 안전·정지']]},
+  {id:'start', e:'🐣', t:'처음 시작 · 계정 만들기', d:'구글, 유튜브, 틱톡, 인스타, 페북, 네이버', cats:[['계정 만들기 · 세팅','계정 만들기'],['페이스북','페이스북'],['계정 안전','계정 안전·정지']]},
   {id:'source', e:'🔍', t:'영상 소스 찾기 · 다운로드', d:'영상 저장, 샤오홍슈, 저작권', cats:[['자료 바로가기','다운로드·자료'],['영상 소스 · 저작권','소스·저작권'],['어사이드','어사이드']]},
   {id:'script', e:'✍️', t:'대본 · 목소리 · 썸네일', d:'대본 쓰기, 타입캐스트, 만드는 순서', cats:[['영상 만들기','대본·썸네일'],['영상 만들기 팁','만드는 순서·팁'],['타입캐스트 공식 FAQ','타입캐스트']]},
   {id:'edit', e:'✂️', t:'캡컷 편집 · 내보내기', d:'소리, 자막, 화질, 결제', cats:[['캡컷 편집','캡컷 편집'],['캡컷 공식 도움말','설치·오류'],['캡컷 · 머닝 결제','결제']]},
-  {id:'upload', e:'📤', t:'영상 올리기 · 음악', d:'인스타, 유튜브, 틱톡, 네이버', cats:[['업로드 더 알아두기','인스타·음악·공통'],['유튜브','유튜브'],['틱톡','틱톡'],['네이버','네이버']]},
+  {id:'upload', e:'📤', t:'영상 올리기 · 음악', d:'인스타, 유튜브, 틱톡, 네이버, 페북', cats:[['업로드 더 알아두기','인스타·음악·공통'],['유튜브','유튜브'],['틱톡','틱톡'],['네이버','네이버']]},
   {id:'link', e:'🔗', t:'링크 걸기 · 자동 DM', d:'머닝, 대가성 문구, 디엠 안 옴', cats:[['링크 · 대가성 문구','어디에 거나요'],['머닝 · 인스타 자동 DM','머닝 자동 DM'],['머닝 공식 FAQ','머닝 공식'],['인포크링크 공식 FAQ','인포크'],['토스 쉐어링크','토스']]},
   {id:'money', e:'💰', t:'쿠팡 · 수익 · 정산', d:'쿠파스 승인, 돈 언제 들어와요', cats:[['쿠팡파트너스 공식 가이드','쿠파스 수익·승인'],['쿠팡파트너스','쿠파스 등록']]},
   {id:'views', e:'📈', t:'조회수 · 매일 운영', d:'조회수 안 나옴, 올리는 시간', cats:[['인사이트 · 개선','조회수 올리기'],['챌린지 · 업로드 운영','챌린지'],['운영 팁','운영 팁'],['핫딜 카톡방','핫딜방'],['프리랜서','프리랜서']]},
@@ -238,9 +238,40 @@ const ST = [
 ];
 const catKey = s => s.replace(/\s*\(.*\)$/,'').trim();
 ST.forEach(s => { s.idx = s.cats.map(([n,l]) => [DATA.findIndex(d => catKey(d.title)===n), l]).filter(x => x[0]>=0); });
+/* 플랫폼별 버튼 (계정 만들기, 영상 올리기): 질문 제목에 들어간 플랫폼 이름으로 자동 분류 */
+{ const C = it => catKey(it.cat), A = ['계정 만들기 · 세팅','계정 안전'], U = '업로드 더 알아두기';
+  const acct = /가입|아이디|핸들|브랜드 채널|프로필|배너|계정|개설|정지|사용자 이름|비밀번호|로그인|인증/;
+  const inA = it => A.includes(C(it));
+  const PLAT = {
+    start: [
+      ['구글', it => inA(it) && /구글 (가입|계정|비밀번호|2단계)/.test(it.q)],
+      ['유튜브', it => (inA(it) && /유튜브/.test(it.q)) || (C(it)==='유튜브' && acct.test(it.q))],
+      ['틱톡', it => (inA(it) && /틱톡/.test(it.q)) || (C(it)==='틱톡' && acct.test(it.q))],
+      ['인스타', it => (inA(it) && /인스타|쿠키|크리에이터|탐색|일상 사진|서치/.test(it.q)) || (C(it)==='머닝 · 인스타 자동 DM' && /인스타/.test(it.q) && acct.test(it.q))],
+      ['페이스북', it => C(it)==='페이스북' || (inA(it) && /페북|페이스북/.test(it.q))],
+      ['네이버', it => (inA(it) && /네이버|클립|블로그|브랜드커넥트/.test(it.q)) || (C(it)==='네이버' && acct.test(it.q) && !/머닝/.test(it.q))],
+      ['머닝', it => (inA(it) && /머닝|인포크/.test(it.q)) || (['머닝 · 인스타 자동 DM','인포크링크 공식 FAQ'].includes(C(it)) && acct.test(it.q))],
+    ],
+    upload: [
+      ['인스타', it => C(it)===U && /인스타|릴스/.test(it.q) && !/페북|페이스북/.test(it.q)],
+      ['유튜브', it => C(it)==='유튜브' || (C(it)===U && /유튜브/.test(it.q))],
+      ['틱톡', it => C(it)==='틱톡' || (C(it)===U && /틱톡/.test(it.q))],
+      ['네이버', it => C(it)==='네이버' || (C(it)===U && /네이버|클립/.test(it.q))],
+      ['페이스북', it => C(it)==='페이스북' || (C(it)===U && /페북|페이스북/.test(it.q))],
+    ],
+  };
+  const REST = { start: ['가입 순서 · 공통', inA, 'first'], upload: ['음악 · 공통', it => C(it)===U, 'last'] };
+  ST.forEach(s => {
+    s.views = s.idx.map(([ci,l]) => [l, it => it.si===ci]);
+    const P = PLAT[s.id]; if(!P) return;
+    const [rl, rbase, pos] = REST[s.id];
+    const rest = [rl, it => rbase(it) && !P.some(([,f]) => f(it))];
+    s.views = pos==='first' ? [rest, ...P] : [...P, rest];
+  });
+}
 { const used = new Set(ST.flatMap(s => s.idx.map(x => x[0]))); DATA.forEach((d,i) => { if(!used.has(i)) ST[ST.length-1].idx.push([i, catKey(d.title)]); }); }
 let stage = null, sub = 0;
-function readHash(){ const h = new URLSearchParams(location.hash.slice(1)); const s = ST.find(x=>x.id===h.get('s')); stage = s ? s.id : null; sub = s ? Math.min(+h.get('c')||0, s.idx.length-1) : 0; }
+function readHash(){ const h = new URLSearchParams(location.hash.slice(1)); const s = ST.find(x=>x.id===h.get('s')); stage = s ? s.id : null; sub = s ? Math.min(+h.get('c')||0, s.views.length-1) : 0; }
 function goStage(id, n){ const h = id ? '#s='+id+(n?'&c='+n:'') : ''; if(location.hash === h || (!h && !location.hash)){ readHash(); render(); jumpToList(); } else if(h) location.hash = h; else history.pushState('', '', location.pathname + location.search), readHash(), render(), jumpToList(); }
 function jumpToList(){ const y = document.querySelector('.searchbox').getBoundingClientRect().top + window.scrollY; window.scrollTo({top: stage ? y : 0}); }
 function copyText(text, btn, done){ const ok = () => { const old = btn.textContent; btn.textContent = done; setTimeout(()=>btn.textContent = old, 2500); }; if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, () => prompt('아래 글자를 길게 눌러 복사하세요', text)); else prompt('아래 글자를 길게 눌러 복사하세요', text); }
@@ -249,9 +280,9 @@ function faqHome(){
     const top = TOP.map(t=>FAQ.find(it=>it.q===t)).filter(Boolean);
     return `<div class="ask">지금 뭐 하다가 막혔어요? 👇</div><div class="askd">막힌 곳을 누르면 그 단계 질문만 모아서 보여드려요.</div><div class="stages">` + ST.map(s=>`<button class="stage" type="button" data-s="${s.id}"><span class="se">${s.e}</span><span class="st">${esc(s.t)}</span><span class="sd">${esc(s.d)}</span></button>`).join('') + `</div><div class="sec">🔥 다른 분들이 제일 많이 물어본 질문</div>` + top.map(it=>faqCard(it,'',false)).join('');
   }
-  const s = ST.find(x=>x.id===stage), [ci, label] = s.idx[sub] || s.idx[0];
-  const list = FAQ.filter(it => it.si===ci);
-  const subs = s.idx.length>1 ? `<div class="askd" style="margin-top:8px">어디서요? 하나 골라 보세요 👇</div><div class="subs">` + s.idx.map(([i,l],n)=>`<button class="sub${n===sub?' on':''}" type="button" data-n="${n}">${esc(l)}</button>`).join('') + `</div>` : '';
+  const s = ST.find(x=>x.id===stage), [label, vf] = s.views[sub] || s.views[0];
+  const list = FAQ.filter(vf);
+  const subs = s.views.length>1 ? `<div class="askd" style="margin-top:8px">어디서요? 하나 골라 보세요 👇</div><div class="subs">` + s.views.map(([l],n)=>`<button class="sub${n===sub?' on':''}" type="button" data-n="${n}">${esc(l)}</button>`).join('') + `</div>` : '';
   const extra = s.id==='etc' ? `<button class="back wide" type="button" data-tab="post">📚 강의 다시보기·PPT·카페 자료 보러 가기</button>` : '';
   return `<button class="back" type="button">← 처음으로</button><div class="stitle">${s.e} ${esc(s.t)}</div>` + subs + `<div class="sec">${esc(label)} <small>${list.length}개</small></div>` + list.map(it=>faqCard(it,'',false)).join('') + extra + `<button class="back wide" type="button">← 처음으로 (다른 곳에서 막혔어요)</button>`;
 }
