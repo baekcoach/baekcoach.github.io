@@ -73,6 +73,22 @@
   .go { display:inline-block; margin-top:9px; font-size:13.5px; font-weight:700; color:var(--blue); }
   .more { display:block; width:100%; border:1px dashed #C9D4EE; background:transparent; color:var(--blue); font:inherit; font-weight:700; font-size:14px; padding:12px; border-radius:14px; cursor:pointer; margin-bottom:10px; }
   .a img { display:block; width:100%; height:auto; border-radius:12px; border:1px solid var(--line); margin-top:12px; }
+  .ask { font-size:20px; font-weight:800; letter-spacing:-0.4px; margin:20px 2px 4px; }
+  .askd { font-size:14px; color:var(--sub); margin:0 2px 12px; }
+  .stages { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .stage { background:#fff; border:1.5px solid var(--line); border-radius:18px; padding:15px 13px; text-align:left; font:inherit; cursor:pointer; min-height:112px; display:flex; flex-direction:column; gap:6px; color:var(--ink); }
+  .stage:active, .stage:hover { background:#EEF3FF; border-color:var(--blue); }
+  .stage .se { font-size:30px; line-height:1; }
+  .stage .st { font-size:16.5px; font-weight:800; line-height:1.35; letter-spacing:-0.3px; }
+  .stage .sd { font-size:12.5px; color:#8A94AE; line-height:1.4; }
+  .back { border:0; background:#14213D; color:#fff; font:inherit; font-size:15px; font-weight:700; padding:12px 16px; border-radius:12px; cursor:pointer; margin-top:16px; }
+  .back.wide { display:block; width:100%; margin:14px 0 4px; }
+  .stitle { font-size:23px; font-weight:800; letter-spacing:-0.5px; margin:16px 2px 4px; }
+  .subs { display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 6px; }
+  .sub { border:1.5px solid var(--line); background:#fff; font:inherit; font-size:15px; font-weight:700; padding:10px 14px; border-radius:12px; cursor:pointer; color:var(--ink); }
+  .sub.on { background:var(--blue); color:#fff; border-color:var(--blue); }
+  .copy { display:block; border:0; background:transparent; color:#8A94AE; font:inherit; font-size:13px; font-weight:600; margin-top:12px; cursor:pointer; padding:4px 0; text-decoration:underline; }
+  .empty .tpl { display:inline-block; margin-top:12px; border:0; background:var(--blue); color:#fff; font:inherit; font-size:14.5px; font-weight:700; padding:11px 16px; border-radius:12px; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -80,7 +96,7 @@
   <header>
     <span class="badge">백코치 쇼핑쇼츠 1기</span>
     <h1>막히면 여기에<br>그냥 물어보세요 🙋</h1>
-    <p class="lead">자주 묻는 질문들과 카페 자료를 모았어요.<br>궁금한 걸 아래 칸에 편하게 쳐보세요.</p>
+    <p class="lead">자주 묻는 질문들과 카페 자료를 모았어요.<br><b>막힌 곳 버튼</b>을 누르거나, 아래 칸에 편하게 쳐보세요.</p>
     <div class="tabs">
       <button class="tab on" data-t="faq" type="button">❓ 질문 찾기</button>
       <button class="tab" data-t="post" type="button">📚 카페 자료 찾기</button>
@@ -90,7 +106,7 @@
   <div class="searchbox">
     <label class="search">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="#2F6BFF" stroke-width="2.4"/><path d="M20 20l-3.5-3.5" stroke="#2F6BFF" stroke-width="2.4" stroke-linecap="round"/></svg>
-      <input id="q" type="search" placeholder="예) DM이 안 와요, 2강 대본, 캡컷 썸네일" autocomplete="off">
+      <input id="q" type="search" placeholder="예) 디엠 안 와요, 소리 안 나요" autocomplete="off">
       <button id="clear" type="button">지우기</button>
     </label>
     <div class="chips" id="chips"></div>
@@ -101,7 +117,8 @@
     <b>딱 맞는 답을 못 찾았어요 😢</b><br>
     다른 단어로 다시 쳐보시거나,<br>
     단톡방에 <b>어느 화면에서 막혔는지 + 화면 전체 캡처</b>를 같이 올려 주세요.<br>
-    <a href="https://cafe.naver.com/baekclass/982" target="_blank">카페 FAQ 전체 보기 →</a>
+    <a href="https://cafe.naver.com/baekclass/982" target="_blank">카페 FAQ 전체 보기 →</a><br>
+    <button class="tpl" id="tpl" type="button">📋 단톡방 질문 양식 복사하기</button>
   </div>
 
   <div class="help">
@@ -158,6 +175,7 @@ const SYN = [
 
 SYN.push(['빨간색','빨강','빨간불'],['제목고정형','제목 고정형','제목고정'],['여행쇼츠','여행 쇼츠','여행특강','여행']);
 SYN.push(['음원','음악','노래','bgm','사운드','배경음악'],['필수','꼭'],['틱톡수정','틱톡 수정','게시물편집','게시물 편집','편집','고치','수정'],['아이디','사용자이름','사용자 이름','유저네임','닉네임'],['인증번호','인증 코드','인증코드','인증','코드'],['차단','정지','막힘'],['비번','비밀번호','패스워드'],['워터마크','로고','엔딩'],['크레딧','credit'],['해지','환불','구독취소','취소'],['흐려','흐림','화질','뿌옇','깨져'],['이의신청','이의 신청','어필'],['핸들','@아이디'],['몇분','몇 분','길이','시간제한'],['신분증','본인확인','본인 확인'],['품질보정','품질 보정','hd','화질보정','보정'],['맥','맥북','mac'],['불러오기','가져오기','안열려','안 열려'],['공간','클라우드','용량'],['자동자막','자동 자막','자동캡션','자동 캡션'],['연습','대본연습','대본 연습','연습하기'],['기기분리','기기 분리','폰분리','폰 분리','다계정','여러계정','여러 계정','계정 여러개'],['폰','휴대폰','핸드폰','기기'],['시청지속률','시청 지속률','지속률','인사이트'],['프리랜서','외주','편집자'],['핫딜','카톡방','오픈채팅방'],['쉐어링크','토스'],['쿠키작업','쿠키 작업'],['정지','밴','제재'],['폰트','글씨체','서체'],['카톡','카톡으로','카카오톡','메신저','문자'],['뿌려','뿌리기','보내도'],['입금','지급','정산','들어와','돈'],['수수료','수익률','퍼센트','%'],['최종승인','최종 승인','승인','반려'],['간편링크','간편 링크'],['마이너스','취소','반품'],['가상인물','ai인물','ai 사람'],['블록','블럭','블록추가'],['키워드','댓글키워드'],['디엠','dm','DM'],['문의','톡방','오픈채팅','고객센터','물어볼'],['복합클립','복합 클립','묶기','컴파운드'],['소리','음성','오디오','음소거'],['easy','easytiktok','이지틱톡'],['kolsprite','콜스프라이트'],['환불','해지','취소','구독해지'],['무료체험','체험','무료'],['출처','출처표기'],['인포크','인포크링크','inpock'],['타입캐스트','tts','목소리','음성'],['사업자','법인','개인사업자'],['로봇','쿠키작업'],['마스크','흐리게','모자이크','블러'],['srt','자막파일','싱크'],['순서','과정','단계'],['명의','가족','엄마','남편'],['레퍼런스','벤치마킹','대형채널','잘하는채널','채널목록','채널리스트'],['스킬','제미나이스킬','스킬파일'],['키워드','검색어'],['설치','다운받기','깔기'],['다운로드','다운','저장','받기','저장하기'],['강의','vod','다시보기','녹화','영상강의'],['ppt','피피티','수업자료','pdf','강의자료'],['과제','숙제','챌린지'],['풀강','전체강의','전체'],['특강','캡컷특강'],['세무','세금','종합소득세','부가세'],['왕초보','컴퓨터','기초']);
+SYN.push(['과제','숙제','제출','챌린지'],['만드는법','만드는 법','만드는방법','만들기','발급','생성'],['까매요','까만','검은화면','검정화면','블랙화면'],['멈춰요','멈춤','멈췄','안끝나','오래걸려']);
 const norm = s => s.toLowerCase().replace(/[\s·,.?!~()\[\]"'“”‘’\-]/g,'');
 const synMap = {};
 SYN.forEach(g => g.forEach(w => synMap[norm(w)] = g.map(norm)));
@@ -191,7 +209,7 @@ function hl(text, raw){
 }
 function faqCard(it, raw, open){
   const links = it.links.length ? '<div class="links">' + it.links.map(l=>`<a href="${l.url}" target="_blank" rel="noopener">${esc(l.label)} →</a>`).join('') + '</div>' : '';
-  return `<div class="card${open?' open':''}"><button class="q" type="button">${hl(it.q,raw)}<span class="cat">${esc(it.cat)}</span></button><div class="a">${it.a.map(p=>'<p>'+hl(p,raw)+'</p>').join('')}${it.img?`<a href="${esc(it.img)}" target="_blank" rel="noopener"><img src="${esc(it.img)}" alt="" loading="lazy"></a>`:''}${links}</div></div>`;
+  return `<div class="card${open?' open':''}"><button class="q" type="button">${hl(it.q,raw)}<span class="cat">${esc(it.cat)}</span></button><div class="a">${it.a.map(p=>'<p>'+hl(p,raw)+'</p>').join('')}${it.img?`<a href="${esc(it.img)}" target="_blank" rel="noopener"><img src="${esc(it.img)}" alt="" loading="lazy"></a>`:''}${links}<button class="copy" type="button" data-q="${esc(it.q)}">🔗 이 답 주소 복사 (단톡방에 붙여넣기용)</button></div></div>`;
 }
 const gClass = g => g.startsWith('강의') ? 'vod' : g.startsWith('PPT') ? 'ppt' : g.startsWith('과제') ? 'hw' : '';
 const gShort = g => g.replace(' (VOD)','');
@@ -205,11 +223,43 @@ const TOP = ["영상 하나 만드는 전체 순서가 어떻게 돼요?","채�
 const LECS = ['1강','2강','3강','4강','5강','특강','세무특강'];
 const GORDER = ['강의 다시보기 (VOD)','PPT · 수업자료','과제 안내','수강생 자료실','왕초보 자료실','안내 · 공지'];
 const POST_CHIPS = [['lec:1강','1강'],['lec:2강','2강'],['lec:3강','3강'],['lec:4강','4강'],['lec:5강','5강'],['lec:특강','특강·여행·세무'],['g:수강생 자료실','🧰 수강생 자료실'],['g:왕초보 자료실','🐣 왕초보 자료실'],['g:안내 · 공지','📌 안내·공지']];
+/* 쉬운 찾기: 막힌 곳 버튼으로 고르기 (카테고리 이름으로 자동 연결, 새 카테고리는 마지막 칸에 자동으로 들어감) */
+const ST = [
+  {id:'start', e:'🐣', t:'처음 시작 · 계정 만들기', d:'가입 순서, 인스타·구글·페북 계정', cats:[['계정 만들기 · 세팅','계정 만들기'],['페이스북','페이스북'],['계정 안전','계정 안전·정지']]},
+  {id:'source', e:'🔍', t:'영상 소스 찾기 · 다운로드', d:'영상 저장, 샤오홍슈, 저작권', cats:[['자료 바로가기','다운로드·자료'],['영상 소스 · 저작권','소스·저작권'],['어사이드','어사이드']]},
+  {id:'script', e:'✍️', t:'대본 · 목소리 · 썸네일', d:'대본 쓰기, 타입캐스트, 만드는 순서', cats:[['영상 만들기','대본·썸네일'],['영상 만들기 팁','만드는 순서·팁'],['타입캐스트 공식 FAQ','타입캐스트']]},
+  {id:'edit', e:'✂️', t:'캡컷 편집 · 내보내기', d:'소리, 자막, 화질, 결제', cats:[['캡컷 편집','캡컷 편집'],['캡컷 공식 도움말','설치·오류'],['캡컷 · 머닝 결제','결제']]},
+  {id:'upload', e:'📤', t:'영상 올리기 · 음악', d:'인스타, 유튜브, 틱톡, 네이버', cats:[['업로드 더 알아두기','인스타·음악·공통'],['유튜브','유튜브'],['틱톡','틱톡'],['네이버','네이버']]},
+  {id:'link', e:'🔗', t:'링크 걸기 · 자동 DM', d:'머닝, 대가성 문구, 디엠 안 옴', cats:[['링크 · 대가성 문구','어디에 거나요'],['머닝 · 인스타 자동 DM','머닝 자동 DM'],['머닝 공식 FAQ','머닝 공식'],['인포크링크 공식 FAQ','인포크'],['토스 쉐어링크','토스']]},
+  {id:'money', e:'💰', t:'쿠팡 · 수익 · 정산', d:'쿠파스 승인, 돈 언제 들어와요', cats:[['쿠팡파트너스 공식 가이드','쿠파스 수익·승인'],['쿠팡파트너스','쿠파스 등록']]},
+  {id:'views', e:'📈', t:'조회수 · 매일 운영', d:'조회수 안 나옴, 올리는 시간', cats:[['인사이트 · 개선','조회수 올리기'],['챌린지 · 업로드 운영','챌린지'],['운영 팁','운영 팁'],['핫딜 카톡방','핫딜방'],['프리랜서','프리랜서']]},
+  {id:'etc', e:'📚', t:'강의 · 자료 · 기타', d:'다시보기, 과제, 카페, 그 밖의 것', cats:[['자료는 어디 있어요?','자료 위치'],['기타','기타']]},
+];
+const catKey = s => s.replace(/\s*\(.*\)$/,'').trim();
+ST.forEach(s => { s.idx = s.cats.map(([n,l]) => [DATA.findIndex(d => catKey(d.title)===n), l]).filter(x => x[0]>=0); });
+{ const used = new Set(ST.flatMap(s => s.idx.map(x => x[0]))); DATA.forEach((d,i) => { if(!used.has(i)) ST[ST.length-1].idx.push([i, catKey(d.title)]); }); }
+let stage = null, sub = 0;
+function readHash(){ const h = new URLSearchParams(location.hash.slice(1)); const s = ST.find(x=>x.id===h.get('s')); stage = s ? s.id : null; sub = s ? Math.min(+h.get('c')||0, s.idx.length-1) : 0; }
+function goStage(id, n){ const h = id ? '#s='+id+(n?'&c='+n:'') : ''; if(location.hash === h || (!h && !location.hash)){ readHash(); render(); jumpToList(); } else if(h) location.hash = h; else history.pushState('', '', location.pathname + location.search), readHash(), render(), jumpToList(); }
+function jumpToList(){ const y = document.querySelector('.searchbox').getBoundingClientRect().top + window.scrollY; window.scrollTo({top: stage ? y : 0}); }
+function copyText(text, btn, done){ const ok = () => { const old = btn.textContent; btn.textContent = done; setTimeout(()=>btn.textContent = old, 2500); }; if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, () => prompt('아래 글자를 길게 눌러 복사하세요', text)); else prompt('아래 글자를 길게 눌러 복사하세요', text); }
+function faqHome(){
+  if(!stage){
+    const top = TOP.map(t=>FAQ.find(it=>it.q===t)).filter(Boolean);
+    return `<div class="ask">지금 뭐 하다가 막혔어요? 👇</div><div class="askd">막힌 곳을 누르면 그 단계 질문만 모아서 보여드려요.</div><div class="stages">` + ST.map(s=>`<button class="stage" type="button" data-s="${s.id}"><span class="se">${s.e}</span><span class="st">${esc(s.t)}</span><span class="sd">${esc(s.d)}</span></button>`).join('') + `</div><div class="sec">🔥 다른 분들이 제일 많이 물어본 질문</div>` + top.map(it=>faqCard(it,'',false)).join('');
+  }
+  const s = ST.find(x=>x.id===stage), [ci, label] = s.idx[sub] || s.idx[0];
+  const list = FAQ.filter(it => it.si===ci);
+  const subs = s.idx.length>1 ? `<div class="askd" style="margin-top:8px">어디서요? 하나 골라 보세요 👇</div><div class="subs">` + s.idx.map(([i,l],n)=>`<button class="sub${n===sub?' on':''}" type="button" data-n="${n}">${esc(l)}</button>`).join('') + `</div>` : '';
+  const extra = s.id==='etc' ? `<button class="back wide" type="button" data-tab="post">📚 강의 다시보기·PPT·카페 자료 보러 가기</button>` : '';
+  return `<button class="back" type="button">← 처음으로</button><div class="stitle">${s.e} ${esc(s.t)}</div>` + subs + `<div class="sec">${esc(label)} <small>${list.length}개</small></div>` + list.map(it=>faqCard(it,'',false)).join('') + extra + `<button class="back wide" type="button">← 처음으로 (다른 곳에서 막혔어요)</button>`;
+}
 function drawChips(){
   let html;
   if(tab==='faq') html = `<button class="chip${chip==='top'?' on':''}" data-c="top">🔥 자주 찾는</button>` + DATA.map((s,i)=>`<button class="chip${chip==='cat:'+i?' on':''}" data-c="cat:${i}">${esc(s.title.replace(/\s*\(.*\)$/,''))}</button>`).join('');
   else html = POST_CHIPS.map(([c,l])=>`<button class="chip${chip===c?' on':''}" data-c="${c}">${esc(l)}</button>`).join('');
   $('chips').innerHTML = html;
+  $('chips').style.display = tab==='faq' ? 'none' : 'flex';
 }
 const vRank = t => /OT/.test(t)&&!/Q&A/.test(t) ? -1 : /풀강/.test(t) ? 0 : /①/.test(t) ? 1 : /②/.test(t) ? 2 : /③/.test(t) ? 3 : /④/.test(t) ? 4 : /과제/.test(t) ? 5 : /Q&A/.test(t) ? 6 : 7;
 function sortPosts(list){ return list.slice().sort((a,b)=> (GORDER.indexOf(a.g)-GORDER.indexOf(b.g)) || (a.g.startsWith('강의') ? vRank(a.t)-vRank(b.t) : 0)); }
@@ -218,9 +268,13 @@ function render(){
   $('clear').style.display = raw ? 'block' : 'none';
   let html = '', any = false;
   if(raw){
-    const f = FAQ.map(it=>({it,s:score(it,raw)})).filter(x=>x.s>=1.2).sort((a,b)=>b.s-a.s).map(x=>x.it);
-    const p = POSTS.map(it=>({it,s:score(it,raw)})).filter(x=>x.s>=1.5).sort((a,b)=>b.s-a.s).map(x=>x.it);
-    const fN = tab==='faq' ? 8 : 3, pN = tab==='post' ? 12 : 4;
+    const fs = FAQ.map(it=>({it,s:score(it,raw)})).filter(x=>x.s>=1.2).sort((a,b)=>b.s-a.s);
+    const fTop = fs.length ? fs[0].s : 0;
+    const f = fs.filter(x=>x.s>=Math.max(1.2, fTop*0.55)).map(x=>x.it);
+    const ps = POSTS.map(it=>({it,s:score(it,raw)})).filter(x=>x.s>=1.5).sort((a,b)=>b.s-a.s);
+    const pTop = ps.length ? ps[0].s : 0;
+    const p = ps.filter(x=>x.s>=Math.max(1.5, pTop*0.5)).map(x=>x.it);
+    const fN = tab==='faq' ? 5 : 3, pN = tab==='post' ? 12 : 3;
     const blocks = [];
     if(f.length) blocks.push(['faq', `<div class="sec">❓ 질문과 답 <small>${f.length}개</small></div>` + f.slice(0, expanded&&tab==='faq'?30:fN).map((it,i)=>faqCard(it,raw,i===0&&tab==='faq')).join('') + (f.length>fN && !(expanded&&tab==='faq') && tab==='faq' ? `<button class="more" data-more="1">질문 더 보기 (${f.length-fN}개)</button>`:'')]);
     if(p.length) blocks.push(['post', `<div class="sec">📚 카페 자료 <small>${p.length}개</small></div>` + p.slice(0, expanded&&tab==='post'?40:pN).map(it=>postCard(it,raw)).join('') + (p.length>pN && !(expanded&&tab==='post') && tab==='post' ? `<button class="more" data-more="1">자료 더 보기 (${p.length-pN}개)</button>`:'')]);
@@ -229,9 +283,7 @@ function render(){
     if(tab==='post' && f.length && p.length) blocks[1][1] += f.length>fN ? `<button class="more" data-tab="faq">질문 ${f.length}개 모두 보기</button>` : '';
     html = blocks.map(b=>b[1]).join(''); any = blocks.length>0;
   } else if(tab==='faq'){
-    const list = chip==='top' ? TOP.map(t=>FAQ.find(it=>it.q===t)).filter(Boolean) : FAQ.filter(it=>'cat:'+it.si===chip);
-    const title = chip==='top' ? '자주 찾는 질문' : DATA[+chip.slice(4)].title;
-    html = `<div class="sec">${esc(title)}</div>` + list.map(it=>faqCard(it,'',false)).join(''); any = true;
+    html = faqHome(); any = true;
   } else {
     if(!chip.startsWith('lec:') && !chip.startsWith('g:')) chip = 'lec:1강';
     let list;
@@ -250,6 +302,10 @@ document.querySelector('.tabs').addEventListener('click', e => { const b=e.targe
 $('chips').addEventListener('click', e => { const b=e.target.closest('.chip'); if(!b) return; chip=b.dataset.c; input.value=''; expanded=false; drawChips(); render(); });
 out.addEventListener('click', e => {
   const q=e.target.closest('.q'); if(q){ q.parentElement.classList.toggle('open'); return; }
+  const sb=e.target.closest('.stage'); if(sb){ goStage(sb.dataset.s, 0); return; }
+  const su=e.target.closest('.sub'); if(su){ goStage(stage, +su.dataset.n); return; }
+  const bk=e.target.closest('.back'); if(bk){ if(bk.dataset.tab){ setTab(bk.dataset.tab); window.scrollTo({top:0}); } else goStage(null); return; }
+  const cp=e.target.closest('.copy'); if(cp){ copyText(location.origin + location.pathname + '?q=' + encodeURIComponent(cp.dataset.q), cp, '✅ 복사됐어요! 단톡방에 붙여넣으세요'); return; }
   const m=e.target.closest('.more'); if(m){ if(m.dataset.tab){ const keep=input.value; tab=m.dataset.tab; document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on', b.dataset.t===tab)); drawChips(); input.value=keep; expanded=false; render(); window.scrollTo({top:0,behavior:'smooth'}); } else { expanded=true; render(); } }
 });
 input.addEventListener('input', () => { expanded=false; render(); });
@@ -257,6 +313,9 @@ $('clear').addEventListener('click', () => { input.value=''; expanded=false; ren
 const params = new URLSearchParams(location.search);
 if(params.get('tab')==='post') { tab='post'; chip='lec:1강'; document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on', b.dataset.t==='post')); }
 if(params.get('q')) input.value = params.get('q');
+$('tpl').addEventListener('click', e => copyText(`[질문] ${input.value.trim()}\n[어디서] (예: 캡컷 / 인스타 / 머닝 / 쿠파스)\n[뭐 하다가] (예: 내보내기 누르니까)\n[화면 캐처] 막힌 화면 전체를 같이 올려요`, e.target, '✅ 복사됐어요! 단톡방에 붙여넣고 채워주세요'));
+window.addEventListener('hashchange', () => { readHash(); if(tab!=='faq') setTab('faq'); else render(); jumpToList(); });
+readHash();
 drawChips(); render();
 </script>
 </body>
