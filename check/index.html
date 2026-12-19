@@ -674,7 +674,7 @@ $('#tSave').onclick=()=>{
   if(cell.me&&!TH.blind){x.strokeStyle='#ffd43b';x.lineWidth=10;x.strokeRect(cx+5,cy+5,cw-10,ch-10)}});
  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='썸네일비교.png';a.click()},'image/png');
 };
-const THC=[['📱 폰 크기로 봐도 글자가 바로 읽혀요','1초 안에 읽혀야 해요'],['🙈 "내 거 표시 숨기기 + 섞기" 해도 내 썸네일이 눈에 확 들어와요','묻히면 색·글자 크기를 바꿔봐요'],['🛍️ 제품이 뭔지 한눈에 보여요',''],['✂️ 글자 수가 터진 썸네일들이랑 비슷하거나 더 짧아요',''],['⚫ 흑백으로 봐도 글자가 배경이랑 확 구분돼요','흑백에서 안 보이면 대비가 약한 거예요'],['🎯 터진 썸네일들이 공통으로 하는 걸(얼굴, 큰 글자, 전후 비교 등) 나도 했어요',''],['🎨 글자색이 형광(노랑·연두·하늘·핑크)이 아니에요','형광은 눈엔 잘 띄지만 인스타 감성이랑 안 맞아요 → 흰 글자 + 검은 테두리(또는 검은 반투명 박스)로'],['⬇️ 제목이 맨 위에 붙어 있지 않아요','맨 위는 프로필 격자에서 잘리고 떠 보여요 → 위에서 20~40% 자리에 (잘 된 썸네일들 제목 자리)']];
+const THC=[['📱 폰 크기로 봐도 글자가 바로 읽혀요','1초 안에 읽혀야 해요'],['🙈 "내 거 표시 숨기기 + 섞기" 해도 내 썸네일이 눈에 확 들어와요','묻히면 색·글자 크기를 바꿔봐요'],['🛍️ 제품이 뭔지 한눈에 보여요',''],['✂️ 글자 수가 터진 썸네일들이랑 비슷하거나 더 짧아요',''],['⚫ 흑백으로 봐도 글자가 배경이랑 확 구분돼요','흑백에서 안 보이면 대비가 약한 거예요'],['🎯 터진 썸네일들이 공통으로 하는 걸(얼굴, 큰 글자, 전후 비교 등) 나도 했어요',''],['🎨 글자색이 형광(노랑·연두·하늘·핑크)이 아니에요','형광은 눈엔 잘 띄지만 인스타 감성이랑 안 맞아요'],['⬇️ 제목이 맨 위에 붙어 있지 않아요','맨 위는 프로필 격자에서 잘리고 떠 보여요 → 위에서 20~40% 자리에 (잘 된 썸네일들 제목 자리)']];
 (function(){const st=store.get('thc',{});$('#thChk').innerHTML=THC.map((t,i)=>`<li class="${st[i]?'done':''}"><label><input type="checkbox" data-i="${i}" ${st[i]?'checked':''}><span><span class="t">${t[0]}</span>${t[1]?`<span class="sub">${t[1]}</span>`:''}</span></label></li>`).join('');
  $$('#thChk input').forEach(cb=>cb.onchange=()=>{const s=store.get('thc',{});s[cb.dataset.i]=cb.checked;store.set('thc',s);cb.closest('li').classList.toggle('done',cb.checked)})})();
 renderThumb();
