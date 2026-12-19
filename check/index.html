@@ -13,6 +13,9 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 b{font-weight:800}
+#v-video{display:none!important}
+.embed .logo{display:none}
+.embed .footer a.solo{display:none}
 header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .hd{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
 .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;white-space:nowrap}
@@ -227,13 +230,13 @@ details.more summary{cursor:pointer;font-weight:800;color:var(--pri);font-size:1
 </style>
 </head>
 <body>
+<script>if(new URLSearchParams(location.search).get('embed'))document.documentElement.classList.add('embed')</script>
 <header><div class="hd">
- <div class="logo"><i></i><span>백코치 올리기 전 체크<small>링크 · 음원 · 썸네일 · 영상</small></span></div>
+ <div class="logo"><i></i><span>백코치 올리기 전 체크<small>링크 · 음원 · 썸네일</small></span></div>
  <nav class="tabs">
   <button class="tab on" data-v="link">🔗 링크·문구</button>
   <button class="tab" data-v="check">✅ 채널별 체크</button>
   <button class="tab" data-v="thumb">🖼️ 썸네일 비교</button>
-  <button class="tab" data-v="video">🎬 영상 체크</button>
  </nav>
 </div></header>
 
@@ -497,7 +500,7 @@ details.more summary{cursor:pointer;font-weight:800;color:var(--pri);font-size:1
 </section>
 
 <div class="footer">백코치 쇼핑쇼츠 클래스 · 사진·영상은 서버로 보내지 않아요<br>
- <a href="https://baekcoach.github.io/?q" target="_blank" rel="noopener">자료찾기</a> · <a href="https://baekcoach.github.io/compare/" target="_blank" rel="noopener">영상 비교</a></div>
+ <a href="https://baekcoach.github.io/" target="_top">질문센터</a> · <a href="https://baekcoach.github.io/compare/" target="_blank" rel="noopener">영상 비교</a></div>
 </main>
 <div class="toast" id="toast"></div>
 <div class="zoom" id="zoom"><img alt=""></div>
@@ -512,7 +515,7 @@ const MEM={};const store={get(k,d){try{const v=localStorage.getItem('bcchk_'+k);
 /* tabs */
 function showTab(v){$$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));history.replaceState(null,'','#'+v);window.scrollTo(0,0)}
 $$('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.v));
-if(['link','check','thumb','video'].includes(location.hash.slice(1)))showTab(location.hash.slice(1));
+if(['link','check','thumb'].includes(location.hash.slice(1)))showTab(location.hash.slice(1));
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const el=$(b.dataset.copy);if(!el)return;const ok=await copyText(el.innerText.trim());toast(ok?'복사했어요! 붙여넣기 하세요':'복사가 안 됐어요. 길게 눌러 복사해 주세요')});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g){e.preventDefault();showTab(g.dataset.goto)}});
 
@@ -579,9 +582,9 @@ renderCh();
 /* ============ TAB 2 ============ */
 const CK={
  common:{t:'🎬 공통 (어느 채널이든 올리기 전)',items:[
-  ['자막이 목소리랑 딱 맞아요','말 시작할 때 자막도 같이 바뀌어요','video'],
-  ['말과 말 사이에 뜸(조용한 틈)이 없어요','첫 말도 바로 시작해요','video'],
-  ['대본이 잘 터진 영상 대본이랑 구조가 같아요','후킹 → 상황 → 제품 → 장점 → 댓글 유도 순서','video'],
+  ['자막이 목소리랑 딱 맞아요','말 시작할 때 자막도 같이 바뀌어요'],
+  ['말과 말 사이에 뜸(조용한 틈)이 없어요','첫 말도 바로 시작해요'],
+  ['대본이 잘 터진 영상 대본이랑 구조가 같아요','후킹 → 상황 → 제품 → 장점 → 댓글 유도 순서'],
   ['썸네일을 터진 썸네일들 사이에 놓고 비교했어요','폰 크기에서도 글자가 바로 읽혀요','thumb'],
   ['머닝 상품 제목에 영상 번호를 붙였어요','예: [12] 욕실 스프레이','link'],
   ['채널별 링크 · 대가성 문구 위치를 확인했어요','헷갈리면 🔗 링크·문구 탭','link']]},
