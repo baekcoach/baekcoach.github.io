@@ -139,7 +139,6 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:20px}
     <div class="logo">백코치 <span>대본생성기</span></div>
     <div class="sp"></div>
     <a href="#history">최근 대본</a>
-    <a href="#nokey">키 없이 쓰기</a>
     <a href="../free/">자료실</a>
   </div></div>
   <main class="wrap">
@@ -166,7 +165,7 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:20px}
           <li><b>API 키 만들기</b>(Create API key) 버튼을 눌러요. 프로젝트를 고르라고 하면 기본으로 나온 것을 그대로 두거나 새로 만들고 <b>키 만들기</b>를 눌러요.</li>
           <li>만들어진 키 옆의 <b>복사</b> 버튼을 누르고, 위 칸에 붙여넣은 뒤 <b>저장하고 확인</b>을 눌러요.</li>
         </ol>
-        <p class="note">무료 키로 좋은 품질 대본은 하루 약 40개까지 만들 수 있어요(수정 요청도 1개로 세요). 다 쓰면 다음 날 다시 쓰거나 아래 ‘키 없이 쓰기’를 써요. 결제 정보를 넣지 않으면 무료 등급으로만 써서 요금이 나가지 않아요. 무료 등급은 하루 사용량 제한이 있고, 구글이 입력 내용을 서비스 개선에 쓸 수 있어요. 키는 비밀번호처럼 다른 사람에게 보내지 마세요.</p>
+        <p class="note">무료 키로 좋은 품질 대본은 하루 약 40개까지 만들 수 있어요(수정 요청도 1개로 세요). 다 쓰면 다음 날 다시 쓸 수 있어요. 결제 정보를 넣지 않으면 무료 등급으로만 써서 요금이 나가지 않아요. 무료 등급은 하루 사용량 제한이 있고, 구글이 입력 내용을 서비스 개선에 쓸 수 있어요. 키는 비밀번호처럼 다른 사람에게 보내지 마세요.</p>
       </details>
     </section>
 
@@ -229,31 +228,20 @@ footer{text-align:center;color:var(--sub);font-size:12px;padding:20px}
       <ul class="hist" id="hist"></ul>
     </section>
 
-    <section class="card" id="nokey">
-      <h2>API 키 없이 쓰기 (AI 채팅에 붙여넣기)</h2>
-      <p class="desc">키 만들기가 어렵거나, 오늘 무료 사용량을 다 썼거나, ChatGPT·클로드를 쓰고 싶을 때 이 방법을 써요. 결과는 같은 형식으로 나와요.</p>
-      <ol class="steps">
-        <li>아래 <b>지시문 복사</b>를 눌러요.</li>
-        <li><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a>(추천)에서 새 채팅을 열고 <b>+</b> 버튼으로 영상 파일을 첨부해요.</li>
-        <li>입력칸에 붙여넣고(Ctrl+V / ⌘+V) 전송해요.</li>
-      </ol>
-      <p class="hint"><b>ChatGPT·클로드에서 쓸 때:</b> 클로드는 영상을 못 봐요. 영상 속 말소리·자막을 글로 적어서 지시문 아래에 같이 붙여넣어 주세요.</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="copyPrompt">지시문 복사</button><a class="btn ghost" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini 열기</a></div>
-    </section>
   </main>
   <footer>© 백코치 쇼핑쇼츠 클래스 · 무단 공유·배포를 금지합니다.</footer>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
-const PAYLOAD = {"v":1,"iter":250000,"salt":"MJGNSrBt3TBg1utGZJrYcA==","iv":"vNH5hsHM6XYUx6CM","data":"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"};
+const PAYLOAD = {"v":1,"iter":250000,"salt":"V2vcVn/k40vAvYq0bd6OJA==","iv":"r974ecHvD104mHba","data":"bL0xVkwzFMLact1FjUXdhJjWV95wOcFq"};
 const KEYNAME = 'baek-free-pw';
 const APIKEY = 'baek-gemini-key';
 const HISTKEY = 'baek-script-hist';
 const MODELS = ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-flash-latest', 'gemini-3.5-flash-lite', 'gemini-2.5-flash'];
 const API = 'https://generativelanguage.googleapis.com';
-const INLINE_MAX = 40 * 1024 * 1024;
-let PROMPT = '';
+let PASS = '';
+const SERVER = 'https://script-api.baekcoach.workers.dev/generate';
 const $ = id => document.getElementById(id);
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const ls = { get(k){ try { return localStorage.getItem(k); } catch(_) { return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch(_){} }, del(k){ try { localStorage.removeItem(k); } catch(_){} } };
@@ -265,7 +253,7 @@ async function unlock(pw){
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
   const key = await crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(PAYLOAD.salt), iterations:PAYLOAD.iter, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['decrypt']);
   const out = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(PAYLOAD.iv)}, key, b64(PAYLOAD.data));
-  PROMPT = JSON.parse(new TextDecoder().decode(out)).prompt;
+  JSON.parse(new TextDecoder().decode(out)); PASS = pw;
 }
 function start(){ $('gateView').classList.add('hidden'); $('app').classList.remove('hidden'); initApp(); }
 $('gate').addEventListener('submit', async e => {
@@ -353,48 +341,22 @@ function apiErr(status, j){
 }
 async function callGemini(contents, onText, onModel, onSlow){
   const key = ls.get(APIKEY); if (!key) throw { msg: '먼저 1번에서 API 키를 넣어주세요.' };
-  let last = null;
-  for (const model of MODELS){
-    onModel && onModel(model);
-    let r; const ac = new AbortController(); let got = false;
-    const slowT = setTimeout(() => { if (!got && onSlow) onSlow(); }, 45000);
-    const killT = setTimeout(() => { if (!got) ac.abort(); }, 150000);
-    const clear = () => { clearTimeout(slowT); clearTimeout(killT); };
-    try {
-      r = await fetch(`${API}/v1beta/models/${model}:streamGenerateContent?alt=sse`, { method: 'POST', signal: ac.signal, headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify({ system_instruction: { parts: [{ text: PROMPT }] }, contents, generationConfig: { temperature: 0.9 } }) });
-    } catch(e) { clear(); last = { msg: ac.signal.aborted ? '구글 서버가 너무 느려요. 잠시 후 다시 눌러주세요.' : '인터넷 연결을 확인해주세요.' }; continue; }
-    if (!r.ok){
-      clear(); let j = null; try { j = await r.json(); } catch(_){}
-      if (r.status === 404) { last = { msg: '모델을 찾지 못했어요.' }; continue; }
-      const e = apiErr(r.status, j); if (e.fatal) throw e; last = e; continue;
-    }
-    const rd = r.body.getReader(); const dec = new TextDecoder(); let buf = '', text = '', blocked = '';
-    while (true){
-      let chunk; try { chunk = await rd.read(); } catch(e) { break; }
-      const { done, value } = chunk; if (done) break;
-      buf += dec.decode(value, { stream: true });
-      let k; while ((k = buf.indexOf('\n')) >= 0){
-        const line = buf.slice(0, k).trim(); buf = buf.slice(k + 1);
-        if (!line.startsWith('data:')) continue;
-        try {
-          const j = JSON.parse(line.slice(5));
-          const c = j.candidates && j.candidates[0];
-          if (c && c.content && c.content.parts) for (const p of c.content.parts) if (p.text && !p.thought) { got = true; text += p.text; onText(text); }
-          if (j.promptFeedback && j.promptFeedback.blockReason) blocked = j.promptFeedback.blockReason;
-        } catch(_){}
-      }
-    }
-    clear();
-    if (text.trim()) return { text, model };
-    last = { msg: blocked ? '영상 내용 때문에 답을 받지 못했어요. 다른 영상으로 해보세요.' : '답이 비어 있어요. 다시 눌러주세요.' };
+  const slowT = setTimeout(() => onSlow && onSlow(), 45000);
+  let r, j;
+  try { r = await fetch(SERVER, { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key, 'x-pass': PASS }, body: JSON.stringify({ contents }) }); j = await r.json(); }
+  catch(e) { clearTimeout(slowT); throw { msg: '연결이 끊겼어요. 인터넷을 확인하고 다시 눌러주세요.' }; }
+  clearTimeout(slowT);
+  if (j && j.text) { onText(j.text); return { text: j.text, model: j.model }; }
+  if (j && j.error === 'google') {
+    if (j.status === 504) throw { msg: '구글 서버가 너무 느려요. 잠시 후 다시 눌러주세요.' };
+    throw apiErr(j.status === 'empty' ? 500 : (+j.status || 500), { error: { message: j.msg || '' } });
   }
-  throw last || { msg: '잠시 후 다시 해주세요.' };
+  throw { msg: (j && j.msg) || '오류가 났어요. 다시 눌러주세요.' };
 }
 async function uploadFile(file, key, onP){
   const start = await fetch(`${API}/upload/v1beta/files`, { method: 'POST', headers: { 'x-goog-api-key': key, 'X-Goog-Upload-Protocol': 'resumable', 'X-Goog-Upload-Command': 'start', 'X-Goog-Upload-Header-Content-Length': String(file.size), 'X-Goog-Upload-Header-Content-Type': file.type || 'video/mp4', 'content-type': 'application/json' }, body: JSON.stringify({ file: { display_name: 'shorts-' + Date.now() } }) });
   if (!start.ok) { let j = null; try { j = await start.json(); } catch(_){} throw apiErr(start.status, j); }
-  const url = start.headers.get('x-goog-upload-url'); if (!url) throw { msg: '영상 업로드를 시작하지 못했어요. 40MB 이하로 줄여서 올려주세요.' };
+  const url = start.headers.get('x-goog-upload-url'); if (!url) throw { msg: '영상 업로드를 시작하지 못했어요. 다시 눌러주세요.' };
   onP('영상 올리는 중…');
   const up = await fetch(url, { method: 'POST', headers: { 'X-Goog-Upload-Offset': '0', 'X-Goog-Upload-Command': 'upload, finalize' }, body: file });
   const info = await up.json(); let f = info.file; if (!f) throw { msg: '영상 업로드에 실패했어요.' };
@@ -446,14 +408,14 @@ function addTurn(label){
 $('run').onclick = async () => {
   $('runErr').textContent = '';
   if (!ls.get(APIKEY)) { $('runErr').textContent = '먼저 1번에서 API 키를 넣고 ‘저장하고 확인’을 눌러주세요.'; $('keyCard').scrollIntoView({ behavior: 'smooth' }); return; }
-  const memo = $('memo').value.trim(); const parts = []; let title = '';
+  const memo = $('memo').value.trim(); const parts = []; let title = ''; let tick = null;
   setBusy(true, 'prog'); const P = t => $('progT').textContent = t;
   try {
     if (mode === 'file') {
       if (!picked) throw { msg: '영상 파일을 골라주세요.' };
       title = picked.name;
-      if (picked.size <= INLINE_MAX) { P('영상 준비 중…'); parts.push({ inline_data: { mime_type: picked.type || 'video/mp4', data: await toB64(picked) } }); }
-      else parts.push(await uploadFile(picked, ls.get(APIKEY), P));
+      if (picked.size > 1900 * 1048576) throw { msg: '영상이 너무 커요. 2GB 이하로 올려주세요.' };
+      P('영상 올리는 중…'); parts.push(await uploadFile(picked, ls.get(APIKEY), P));
     } else if (mode === 'yt') {
       const u = $('yt').value.trim(); if (!/youtu\.?be/.test(u)) throw { msg: '유튜브 링크를 넣어주세요. (인스타·틱톡 링크는 영상 파일로 올려주세요)' };
       title = u; parts.push({ file_data: { file_uri: u } });
@@ -465,13 +427,15 @@ $('run').onclick = async () => {
     convo = [{ role: 'user', parts }]; answers = []; $('turns').innerHTML = ''; histId = null;
     $('result').classList.remove('hidden');
     const box = addTurn('');
-    P('영상을 보고 대본 쓰는 중… (보통 20~40초)');
+    const t0 = Date.now(); tick = setInterval(() => { if (!/느려요/.test($('progT').textContent)) P('영상을 보고 대본 쓰는 중… ' + Math.round((Date.now() - t0) / 1000) + '초 (보통 20~40초)'); }, 1000);
     let first = true;
     const res = await callGemini(convo, t => { if (first) { first = false; box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } box.innerHTML = ''; box.appendChild(renderAnswer(t)); }, m => {}, () => P('구글 서버가 조금 느려요. 최대 2~3분까지 걸릴 수 있으니 창을 닫지 말고 기다려주세요…'));
+    clearInterval(tick);
     box.innerHTML = ''; box.appendChild(renderAnswer(res.text));
     convo = [{ role: 'user', parts: [{ text: (mode === 'text' ? parts[0].text + '\n' : '(참고 영상을 첨부했음. 영상 내용은 아래 답변의 원본 대본 참고)\n') + parts[parts.length - 1].text }] }, { role: 'model', parts: [{ text: res.text }] }];
     answers = [res.text]; saveHist(title);
   } catch(e) {
+    clearInterval(tick);
     $('runErr').textContent = (e && e.msg) || '오류가 났어요. 다시 눌러주세요.';
     if (!answers.length) $('result').classList.add('hidden');
   }
@@ -494,7 +458,6 @@ $('fu').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposi
 document.querySelectorAll('#quick button').forEach(b => b.onclick = () => followUp(b.textContent));
 $('copyAll').onclick = () => copy(answers.map(plain).join('\n\n──────────\n\n'));
 $('newOne').onclick = () => { $('result').classList.add('hidden'); $('turns').innerHTML = ''; convo = []; answers = []; $('unpick').click(); $('inCard').scrollIntoView({ behavior: 'smooth' }); };
-$('copyPrompt').onclick = () => copy(PROMPT + '\n\n──────────\n첨부한 영상으로 위 [출력 형식]대로 작성해줘.');
 
 /* ---------- history ---------- */
 function getHist(){ try { return JSON.parse(ls.get(HISTKEY) || '[]'); } catch(_) { return []; } }
