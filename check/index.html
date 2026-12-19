@@ -634,7 +634,7 @@ function renderThumb(){
  $('#mini-me').innerHTML=TH.me?`<div class="m"><img src="${TH.me.url}"><button data-delme="1">✕</button></div>`:'';
  $$('#mini-ref [data-del]').forEach(b=>b.onclick=e=>{e.preventDefault();TH.refs.splice(+b.dataset.del,1);TH.order=null;renderThumb()});
  $$('#mini-me [data-delme]').forEach(b=>b.onclick=e=>{e.preventDefault();TH.me=null;renderThumb()});
- const g=$('#tgrid');g.style.setProperty('--cw',TH.cw+'px');g.style.setProperty('--ar',TH.ar);
+ const g=$('#tgrid');const avail=($('.tgrid-wrap').clientWidth||400)-28-6;const cw=Math.max(80,Math.min(TH.cw,Math.floor(avail/3)));g.style.setProperty('--cw',cw+'px');g.style.setProperty('--ar',TH.ar);
  g.classList.toggle('gray',TH.gray);g.classList.toggle('blind',TH.blind);
  g.innerHTML=cellsOrder().map(c=>c.empty?`<div class="tcell empty">${c.empty}</div>`:`<div class="tcell${c.me?' me':''}" style="background-image:url('${c.src.url}')">${c.src.lab?`<span class="lab">${esc(c.src.lab)}</span>`:''}</div>`).join('');
  renderTStats();
@@ -670,6 +670,8 @@ const THC=[['📱 폰 크기로 봐도 글자가 바로 읽혀요','1초 안에 
 (function(){const st=store.get('thc',{});$('#thChk').innerHTML=THC.map((t,i)=>`<li class="${st[i]?'done':''}"><label><input type="checkbox" data-i="${i}" ${st[i]?'checked':''}><span><span class="t">${t[0]}</span>${t[1]?`<span class="sub">${t[1]}</span>`:''}</span></label></li>`).join('');
  $$('#thChk input').forEach(cb=>cb.onchange=()=>{const s=store.get('thc',{});s[cb.dataset.i]=cb.checked;store.set('thc',s);cb.closest('li').classList.toggle('done',cb.checked)})})();
 loadDefaultThumbs();renderThumb();
+window.addEventListener('resize',()=>{if($('#v-thumb').classList.contains('on'))renderThumb()});
+$$('.tab').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.v==='thumb')setTimeout(renderThumb,0)}));
 $('#tReset').onclick=()=>{userRefs=false;loadDefaultThumbs();toast('추천 썸네일로 되돌렸어요')};
 
 /* ============ TAB 4: VIDEO ============ */
