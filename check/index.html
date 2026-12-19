@@ -84,6 +84,7 @@ table.all small{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}
 .mem{margin:0;padding-left:18px;line-height:1.8;font-size:15px}
 .shots{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
 .shot{flex:0 0 auto;width:250px;scroll-snap-align:start;margin:0}
+.shot.wide{width:min(330px,82vw)}
 .shot img{width:100%;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#f3f2f8}
 .shot figcaption{font-size:14px;font-weight:700;margin-top:7px;line-height:1.45}
 .shot figcaption .n{display:inline-flex;width:20px;height:20px;border-radius:50%;background:#eb283c;color:#fff;font-size:12px;align-items:center;justify-content:center;margin-right:5px;vertical-align:1px}
@@ -527,13 +528,13 @@ const CH={
 };
 const SHOTS={
  insta:[['moneying_bar','머닝 공지 바에 대가성 문구','프로필 링크(머닝) 페이지 맨 위'],['ig_dm','자동 DM 메시지 맨 위에 대가성 문구','출처: 머닝 공식 가이드'],['ig_caption','캡션에 댓글 유도 + 프로필 링크 번호','']],
- youtube:[['moneying_bar','머닝 공지 바에 대가성 문구','채널 프로필 링크(머닝) 페이지 맨 위'],['yt_pinned','고정 댓글에 프로필 링크 번호','설명란에 써도 돼요']],
- tiktok:[['moneying_bar','머닝 공지 바에 대가성 문구','프로필 링크(머닝) 페이지 맨 위'],['tt_comment','첫 댓글에 프로필 링크 번호','고정 안 보이면 그냥 첫 댓글로 OK']],
+ youtube:[['yt_channel','채널 홈에 머닝 링크 추가','채널 맞춤설정 → 기본 정보 → 링크 추가','w'],['moneying_bar','머닝 공지 바에 대가성 문구','그 링크 누르면 나오는 머닝 페이지 맨 위'],['yt_pinned','고정 댓글에 프로필 링크 번호','설명란에 써도 돼요']],
+ tiktok:[['tt_profile','프로필에 머닝 링크 추가','프로필 편집 → 웹사이트 (팔로워 1,000명부터 보여요)','w'],['moneying_bar','머닝 공지 바에 대가성 문구','그 링크 누르면 나오는 머닝 페이지 맨 위'],['tt_comment','첫 댓글에 프로필 링크 번호','고정 안 보이면 그냥 첫 댓글로 OK']],
  facebook:[['fb_comment','첫 댓글 맨 첫 줄 대가성 문구 + 그 아래 쿠팡 링크','설명 끝에 "구매 링크는 댓글에 있어요!"']],
  naverA:[['nv_clip_a','첫 댓글 맨 위에 네이버 대가성 문구','상품 태그 달면 [광고] 표시는 자동']],
  naverB:[['nv_blog','블로그 글 맨 위에 쿠팡 대가성 문구','그 아래 제품 사진·쿠팡 링크'],['nv_clip_b','클립 첫 댓글 맨 위에도 쿠팡 대가성 문구','클립 \'콘텐츠 링크\'에 그 블로그 글 연결']]
 };
-function shotsHtml(k){const a=SHOTS[k]||[];if(!a.length)return '';return `<div style="margin-top:14px"><b style="font-size:16px">📸 예시 화면 (이렇게 하면 돼요)</b><div class="hint" style="margin:2px 0 8px">계정 이름·사진은 가린 예시예요. 누르면 크게 보여요.</div><div class="shots">${a.map((x,i)=>`<figure class="shot"><img src="img/guide/${x[0]}.jpg" alt="${esc(x[1])}" loading="lazy" data-zoom><figcaption><span class="n">${i+1}</span>${x[1]}${x[2]?`<small>${x[2]}</small>`:''}</figcaption></figure>`).join('')}</div></div>`}
+function shotsHtml(k){const a=SHOTS[k]||[];if(!a.length)return '';return `<div style="margin-top:14px"><b style="font-size:16px">📸 예시 화면 (이렇게 하면 돼요)</b><div class="hint" style="margin:2px 0 8px">계정 이름·사진은 가린 예시예요. 누르면 크게 보여요.</div><div class="shots">${a.map((x,i)=>`<figure class="shot${x[3]==='w'?' wide':''}"><img src="img/guide/${x[0]}.jpg" alt="${esc(x[1])}" loading="lazy" data-zoom><figcaption><span class="n">${i+1}</span>${x[1]}${x[2]?`<small>${x[2]}</small>`:''}</figcaption></figure>`).join('')}</div></div>`}
 document.addEventListener('click',e=>{const im=e.target.closest('[data-zoom]');if(im){const z=$('#zoom');z.querySelector('img').src=im.src;z.classList.add('on')}else if(e.target.closest('#zoom'))$('#zoom').classList.remove('on')});
 let curCh='insta',nvSel=null;
 function vno(s){const n=$('#vno').value.trim();return n?s.replace(/○/g,n):s}
