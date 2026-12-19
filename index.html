@@ -90,6 +90,19 @@
   .sub.on { background:var(--blue); color:#fff; border-color:var(--blue); }
   .copy { display:block; border:0; background:transparent; color:#8A94AE; font:inherit; font-size:13px; font-weight:600; margin-top:12px; cursor:pointer; padding:4px 0; text-decoration:underline; }
   .empty .tpl { display:inline-block; margin-top:12px; border:0; background:var(--blue); color:#fff; font:inherit; font-size:14.5px; font-weight:700; padding:11px 16px; border-radius:12px; cursor:pointer; }
+  .tabs .tab { font-size:14px; padding:11px 4px; word-break:keep-all; line-height:1.3; }
+  .ckgo { display:flex; align-items:center; gap:12px; width:100%; text-align:left; font:inherit; cursor:pointer; border:0; border-radius:18px; padding:16px 16px; margin:18px 0 2px; color:#fff; background:linear-gradient(120deg,#2F6BFF,#6A4CFF); box-shadow:0 6px 18px rgba(47,107,255,.25); }
+  .ckgo .ce { font-size:30px; line-height:1; }
+  .ckgo .ct { font-size:17px; font-weight:800; letter-spacing:-0.3px; display:block; }
+  .ckgo .cd { font-size:12.5px; opacity:.9; display:block; margin-top:3px; line-height:1.4; }
+  .ckgo .ca { margin-left:auto; font-size:22px; font-weight:800; }
+  #ckPanel { position:fixed; inset:0; z-index:1000; background:#fff; display:none; flex-direction:column; }
+  #ckPanel.on { display:flex; }
+  .ck-bar { flex:0 0 auto; display:flex; align-items:center; gap:8px; padding:8px 10px; background:#14213D; color:#fff; padding-top:max(8px, env(safe-area-inset-top)); }
+  .ck-bar button { border:0; background:rgba(255,255,255,.16); color:#fff; font:inherit; font-size:14px; font-weight:700; padding:8px 12px; border-radius:10px; cursor:pointer; }
+  .ck-bar b { font-size:15px; }
+  #ckFrame { flex:1 1 auto; width:100%; border:0; display:block; }
+  body.ck-open { overflow:hidden; }
 </style>
 </head>
 <body>
@@ -101,6 +114,7 @@
     <div class="tabs">
       <button class="tab on" data-t="faq" type="button">❓ 질문 찾기</button>
       <button class="tab" data-t="post" type="button">📚 카페 자료 찾기</button>
+      <button class="tab" data-t="check" type="button">✅ 올리기 전 체크</button>
     </div>
   </header>
 
@@ -132,6 +146,10 @@
     </ul>
   </div>
   <p class="note">카페 글은 백코치 카페 회원만 볼 수 있어요. 카페에 로그인한 상태로 눌러 주세요.</p>
+</div>
+<div id="ckPanel" aria-hidden="true">
+  <div class="ck-bar"><button type="button" id="ckClose">← 질문 찾기로</button><b>✅ 올리기 전 체크</b></div>
+  <iframe id="ckFrame" title="올리기 전 체크" allow="clipboard-write"></iframe>
 </div>
 
 <script>
@@ -278,7 +296,7 @@ function copyText(text, btn, done){ const ok = () => { const old = btn.textConte
 function faqHome(){
   if(!stage){
     const top = TOP.map(t=>FAQ.find(it=>it.q===t)).filter(Boolean);
-    return `<div class="ask">지금 뭐 하다가 막혔어요? 👇</div><div class="askd">막힌 곳을 누르면 그 단계 질문만 모아서 보여드려요.</div><div class="stages">` + ST.map(s=>`<button class="stage" type="button" data-s="${s.id}"><span class="se">${s.e}</span><span class="st">${esc(s.t)}</span><span class="sd">${esc(s.d)}</span></button>`).join('') + `</div><div class="sec">🔥 다른 분들이 제일 많이 물어본 질문</div>` + top.map(it=>faqCard(it,'',false)).join('');
+    return `<button class="ckgo" type="button" data-v="link"><span class="ce">✅</span><span><span class="ct">영상 올리기 전에 체크하기</span><span class="cd">채널별 링크·대가성 문구 · 체크리스트 · 썸네일 비교</span></span><span class="ca">›</span></button><div class="ask">지금 뭐 하다가 막혔어요? 👇</div><div class="askd">막힌 곳을 누르면 그 단계 질문만 모아서 보여드려요.</div><div class="stages">` + ST.map(s=>`<button class="stage" type="button" data-s="${s.id}"><span class="se">${s.e}</span><span class="st">${esc(s.t)}</span><span class="sd">${esc(s.d)}</span></button>`).join('') + `</div><div class="sec">🔥 다른 분들이 제일 많이 물어본 질문</div>` + top.map(it=>faqCard(it,'',false)).join('');
   }
   const s = ST.find(x=>x.id===stage), [label, vf] = s.views[sub] || s.views[0];
   const ord = it => { const k = s.cats.findIndex(([n]) => n===catKey(it.cat)); return k<0 ? 99 : k; };
@@ -331,9 +349,17 @@ function render(){
   emptyEl.style.display = (raw && !any) ? 'block' : 'none';
 }
 function setTab(t){ tab = t; expanded = false; chip = t==='faq' ? 'top' : 'lec:1강'; document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on', b.dataset.t===t)); drawChips(); render(); }
-document.querySelector('.tabs').addEventListener('click', e => { const b=e.target.closest('.tab'); if(b) setTab(b.dataset.t); });
+const CKV = ['link','check','thumb'];
+let ckPushed = false;
+function openCheck(v, push){ v = CKV.includes(v) ? v : 'link'; const f = $('ckFrame'); if(!f.getAttribute('src')) f.setAttribute('src', 'check/?embed=1#' + v); else { try { f.contentWindow.showTab(v); } catch(_){} } $('ckPanel').classList.add('on'); $('ckPanel').setAttribute('aria-hidden','false'); document.body.classList.add('ck-open'); if(push !== false){ const u = new URL(location.href); u.searchParams.set('tab','check'); u.searchParams.set('v', v); u.hash=''; history.pushState({ck:1}, '', u); ckPushed = true; } }
+function hideCheck(){ $('ckPanel').classList.remove('on'); $('ckPanel').setAttribute('aria-hidden','true'); document.body.classList.remove('ck-open'); }
+function closeCheck(){ if(ckPushed){ ckPushed = false; history.back(); return; } hideCheck(); const u = new URL(location.href); u.searchParams.delete('tab'); u.searchParams.delete('v'); history.replaceState(null, '', u); }
+$('ckClose').addEventListener('click', closeCheck);
+window.addEventListener('popstate', () => { const p = new URLSearchParams(location.search); if(p.get('tab')==='check') openCheck(p.get('v'), false); else { ckPushed = false; hideCheck(); } });
+document.querySelector('.tabs').addEventListener('click', e => { const b=e.target.closest('.tab'); if(!b) return; if(b.dataset.t==='check'){ openCheck('link'); return; } setTab(b.dataset.t); });
 $('chips').addEventListener('click', e => { const b=e.target.closest('.chip'); if(!b) return; chip=b.dataset.c; input.value=''; expanded=false; drawChips(); render(); });
 out.addEventListener('click', e => {
+  const ck=e.target.closest('.ckgo'); if(ck){ openCheck(ck.dataset.v); return; }
   const q=e.target.closest('.q'); if(q){ q.parentElement.classList.toggle('open'); return; }
   const sb=e.target.closest('.stage'); if(sb){ goStage(sb.dataset.s, 0); return; }
   const su=e.target.closest('.sub'); if(su){ goStage(stage, +su.dataset.n); return; }
@@ -346,6 +372,7 @@ $('clear').addEventListener('click', () => { input.value=''; expanded=false; ren
 const params = new URLSearchParams(location.search);
 if(params.get('tab')==='post') { tab='post'; chip='lec:1강'; document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on', b.dataset.t==='post')); }
 if(params.get('q')) input.value = params.get('q');
+if(params.get('tab')==='check') openCheck(params.get('v'), false);
 $('tpl').addEventListener('click', e => copyText(`[질문] ${input.value.trim()}\n[어디서] (예: 캡컷 / 인스타 / 머닝 / 쿠파스)\n[뭐 하다가] (예: 내보내기 누르니까)\n[화면 캐처] 막힌 화면 전체를 같이 올려요`, e.target, '✅ 복사됐어요! 단톡방에 붙여넣고 채워주세요'));
 window.addEventListener('hashchange', () => { readHash(); if(tab!=='faq') setTab('faq'); else render(); jumpToList(); });
 readHash();
