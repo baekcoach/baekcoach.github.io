@@ -82,6 +82,16 @@ table.all tr.fb td{background:var(--fb)}table.all tr.nv td{background:var(--nv)}
 table.all .m{font-weight:800;color:#2a46e0}table.all tr.fb .m{color:#d0620a}table.all tr.nv .m{color:#16893f}
 table.all small{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}
 .mem{margin:0;padding-left:18px;line-height:1.8;font-size:15px}
+.shots{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.shot{flex:0 0 auto;width:250px;scroll-snap-align:start;margin:0}
+.shot img{width:100%;border-radius:14px;border:1px solid var(--line);display:block;cursor:zoom-in;background:#f3f2f8}
+.shot figcaption{font-size:14px;font-weight:700;margin-top:7px;line-height:1.45}
+.shot figcaption .n{display:inline-flex;width:20px;height:20px;border-radius:50%;background:#eb283c;color:#fff;font-size:12px;align-items:center;justify-content:center;margin-right:5px;vertical-align:1px}
+.shot figcaption small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:90;display:none;align-items:center;justify-content:center;padding:16px}
+.zoom.on{display:flex}.zoom img{max-width:100%;max-height:100%;border-radius:12px}
+.tcell .lab{position:absolute;left:4px;top:4px;background:rgba(0,0,0,.6);color:#fff;font-size:10.5px;font-weight:700;padding:2px 6px;border-radius:6px;white-space:nowrap}
+.tgrid.blind .tcell .lab{display:none}
 .vnum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
 .vnum input{width:110px}
 
@@ -331,27 +341,30 @@ details.more summary{cursor:pointer;font-weight:800;color:var(--pri);font-size:1
 <section class="view" id="v-thumb">
  <div class="hero">
   <h1>🖼️ 썸네일 비교</h1>
-  <p>조회수 잘 터진 대형 채널 썸네일을 여러 장 올리고, <b>가운데에 내 썸네일</b>을 넣어서 피드에서 어떻게 보이는지 비교해요.</p>
+  <p>조회수 잘 터진 대형 채널 썸네일 8장이 <b>미리 들어 있어요.</b> <b>내 썸네일만 올리면</b> 가운데에 들어가서 피드에서 어떻게 보이는지 비교할 수 있어요.</p>
   <div class="safe">🔒 사진은 인터넷에 안 올라가요. 내 폰·컴퓨터 안에서만 보여줘요.</div>
  </div>
 
  <div class="card">
   <div class="ups">
    <div>
-    <h2><span class="num">1</span>잘 터진 썸네일 (최대 8장)</h2>
-    <label class="drop" id="drop-ref"><span class="ic">🔥</span><b>캡처한 썸네일 올리기</b><small>여러 장 한 번에 골라도 돼요</small><input type="file" accept="image/*" multiple id="f-tref"></label>
-    <div class="mini" id="mini-ref"></div>
-   </div>
-   <div>
-    <h2><span class="num">2</span>내 썸네일</h2>
+    <h2><span class="num">1</span>내 썸네일 올리기</h2>
     <label class="drop" id="drop-me"><span class="ic">⭐</span><b>내 썸네일 올리기</b><small>가운데에 들어가요</small><input type="file" accept="image/*" id="f-tme"></label>
     <div class="mini" id="mini-me"></div>
+   </div>
+   <div>
+    <h2>🔥 잘 터진 썸네일 <span class="hint" style="margin:0;font-weight:600">(미리 넣어둠)</span></h2>
+    <div class="mini" id="mini-ref"></div>
+    <details class="more"><summary>다른 썸네일로 바꾸고 싶으면 (선택)</summary>
+     <label class="drop" id="drop-ref" style="min-height:110px;margin-top:10px"><span class="ic">🔥</span><b>내가 고른 썸네일 올리기</b><small>올리면 미리 넣어둔 썸네일 대신 들어가요 (최대 8장)</small><input type="file" accept="image/*" multiple id="f-tref"></label>
+     <button class="btn sm" id="tReset" style="margin-top:8px">↺ 추천 썸네일로 되돌리기</button>
+    </details>
    </div>
   </div>
  </div>
 
  <div class="card">
-  <h2><span class="num">3</span>피드처럼 나란히 보기</h2>
+  <h2><span class="num">2</span>피드처럼 나란히 보기</h2>
   <div class="tctrl">
    <div class="grp"><span>비율</span><button class="seg on" data-ar="9/16">9:16</button><button class="seg" data-ar="3/4">3:4</button><button class="seg" data-ar="4/5">4:5</button><button class="seg" data-ar="1/1">1:1</button></div>
    <div class="grp"><span>크기</span><button class="seg on" data-cw="120">📱 폰 크기</button><button class="seg" data-cw="200">크게</button></div>
@@ -465,6 +478,7 @@ details.more summary{cursor:pointer;font-weight:800;color:var(--pri);font-size:1
  <a href="https://baekcoach.github.io/?q" target="_blank" rel="noopener">자료찾기</a> · <a href="https://baekcoach.github.io/compare/" target="_blank" rel="noopener">영상 비교</a></div>
 </main>
 <div class="toast" id="toast"></div>
+<div class="zoom" id="zoom"><img alt=""></div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -490,6 +504,16 @@ const CH={
  naverA:{name:'🟢 클립 A',cls:'nv',link:'쇼핑커넥트 태그',linkS:'커넥트에 같은 종류 상품이 있을 때 (1순위, 가격 상관 X)',disc:'첫 댓글 맨 위',discS:'(네이버 문구 · [광고] 자동)',cmt:'"구매는 영상 왼쪽 아래<br>상품 태그를 눌러주세요"',cmtS:'',copy:['구매는 영상 왼쪽 아래 상품 태그를 눌러주세요'],cps:'X',use:'nv'},
  naverB:{name:'🟢 클립 B',cls:'nv',link:'블로그 글(쿠팡 링크)<br>→ 클립 \'콘텐츠 링크\'로 연결',linkS:'커넥트에 상품이 없을 때 (블로그 필수)',disc:'블로그 글 맨 위<br>+ 클립 첫 댓글 맨 위',discS:'',cmt:'"제품 정보는<br>영상 아래 블로그 링크에서"',cmtS:'',copy:['제품 정보는 영상 아래 블로그 링크에서'],cps:'O',cpsS:'블로그 · 클립',use:'cp'}
 };
+const SHOTS={
+ insta:[['moneying_bar','머닝 공지 바에 대가성 문구','프로필 링크(머닝) 페이지 맨 위'],['ig_dm','자동 DM 메시지 맨 위에 대가성 문구','출처: 머닝 공식 가이드'],['ig_caption','캡션에 댓글 유도 + 프로필 링크 번호','']],
+ youtube:[['moneying_bar','머닝 공지 바에 대가성 문구','채널 프로필 링크(머닝) 페이지 맨 위'],['yt_pinned','고정 댓글에 프로필 링크 번호','설명란에 써도 돼요']],
+ tiktok:[['moneying_bar','머닝 공지 바에 대가성 문구','프로필 링크(머닝) 페이지 맨 위'],['tt_comment','첫 댓글에 프로필 링크 번호','고정 안 보이면 그냥 첫 댓글로 OK']],
+ facebook:[['fb_comment','첫 댓글 맨 첫 줄 대가성 문구 + 그 아래 쿠팡 링크','설명 끝에 "구매 링크는 댓글에 있어요!"']],
+ naverA:[['nv_clip_a','첫 댓글 맨 위에 네이버 대가성 문구','상품 태그 달면 [광고] 표시는 자동']],
+ naverB:[['nv_blog','블로그 글 맨 위에 쿠팡 대가성 문구','그 아래 제품 사진·쿠팡 링크'],['nv_clip_b','클립 첫 댓글 맨 위에도 쿠팡 대가성 문구','클립 \'콘텐츠 링크\'에 그 블로그 글 연결']]
+};
+function shotsHtml(k){const a=SHOTS[k]||[];if(!a.length)return '';return `<div style="margin-top:14px"><b style="font-size:16px">📸 예시 화면 (이렇게 하면 돼요)</b><div class="hint" style="margin:2px 0 8px">계정 이름·사진은 가린 예시예요. 누르면 크게 보여요.</div><div class="shots">${a.map((x,i)=>`<figure class="shot"><img src="img/guide/${x[0]}.jpg" alt="${esc(x[1])}" loading="lazy" data-zoom><figcaption><span class="n">${i+1}</span>${x[1]}${x[2]?`<small>${x[2]}</small>`:''}</figcaption></figure>`).join('')}</div></div>`}
+document.addEventListener('click',e=>{const im=e.target.closest('[data-zoom]');if(im){const z=$('#zoom');z.querySelector('img').src=im.src;z.classList.add('on')}else if(e.target.closest('#zoom'))$('#zoom').classList.remove('on')});
 let curCh='insta',nvSel=null;
 function vno(s){const n=$('#vno').value.trim();return n?s.replace(/○/g,n):s}
 function renderCh(){
@@ -499,8 +523,8 @@ function renderCh(){
  $$('#nvDecide [data-nv]').forEach(b=>b.classList.toggle('on',b.dataset.nv===nvSel));
  const out=$('#chOut');
  if(isNv&&!nvSel){out.innerHTML='<div class="note blue" style="margin-top:12px">👆 위에서 <b>있어요 / 없어요</b>를 먼저 골라주세요.</div>';setUse(null);return}
- const c=CH[isNv?'naver'+nvSel:curCh];
- let h=`<div class="ch-detail">
+ const ck=isNv?'naver'+nvSel:curCh;const c=CH[ck];
+ let h=shotsHtml(ck)+`<div class="ch-detail">
   <div class="box ${c.cls}"><div class="lb">① 링크 거는 곳</div><div class="v">${c.link}</div>${c.linkS?`<div class="s">${c.linkS}</div>`:''}</div>
   <div class="box"><div class="lb">② 대가성 문구 쓰는 곳</div><div class="v">${c.disc}</div>${c.discS?`<div class="s">${c.discS}</div>`:''}</div>
   <div class="box"><div class="lb">③ 설명 · 첫 댓글</div><div class="v">${vno(c.cmt)}</div>${c.cmtS?`<div class="s">${c.cmtS}</div>`:''}</div>
@@ -586,8 +610,11 @@ renderCk();
 
 /* ============ TAB 3: THUMB ============ */
 const TH={refs:[],me:null,ar:'9/16',cw:120,gray:false,blind:false,order:null};
+const DEF_THUMBS=[['homterior_pick_Dg_opqmBsfD','홈테리어픽 · 116만 조회'],['chae2home_DhB_AMizdXI','채이홈 · 38만 조회'],['temduck_Dg4OzwHTuqX','템덕 · 댓글 1.9만'],['homterior_pick_DgoQLXBPHxl','홈테리어픽 · 54만 조회'],['chae2home_DhEcN2czqCr','채이홈 · 15.7만 조회'],['temduck_DgzG7dlzV6M','템덕 · 댓글 7천'],['homterior_pick_DgjwvV-vpUE','홈테리어픽 · 54만 조회'],['chae2home_DgchqqzzZM5','채이홈 · 13.8만 조회']];
+function loadDefaultThumbs(){TH.refs=[];TH.order=null;let n=0;DEF_THUMBS.forEach(([f,lab],i)=>{const im=new Image();im.onload=()=>{TH.refs[i]={url:im.src,img:im,lab};if(++n===DEF_THUMBS.length){TH.refs=TH.refs.filter(Boolean);renderThumb()}};im.onerror=()=>{if(++n===DEF_THUMBS.length){TH.refs=TH.refs.filter(Boolean);renderThumb()}};im.src='img/thumbs/'+f+'.jpg'})}
 function readImg(file){return new Promise(r=>{const u=URL.createObjectURL(file);const i=new Image();i.onload=()=>r({url:u,img:i});i.onerror=()=>r(null);i.src=u})}
-async function addRefs(files){for(const f of files){if(TH.refs.length>=8){toast('최대 8장까지예요');break}if(!f.type.startsWith('image/'))continue;const o=await readImg(f);if(o)TH.refs.push(o)}TH.order=null;renderThumb()}
+let userRefs=false;
+async function addRefs(files){if(!userRefs){TH.refs=[];userRefs=true}for(const f of files){if(TH.refs.length>=8){toast('최대 8장까지예요');break}if(!f.type.startsWith('image/'))continue;const o=await readImg(f);if(o)TH.refs.push(o)}TH.order=null;renderThumb()}
 async function setMe(f){if(!f||!f.type.startsWith('image/'))return;TH.me=await readImg(f);renderThumb()}
 $('#f-tref').onchange=e=>{addRefs([...e.target.files]);e.target.value=''};
 $('#f-tme').onchange=e=>{setMe(e.target.files[0]);e.target.value=''};
@@ -609,7 +636,7 @@ function renderThumb(){
  $$('#mini-me [data-delme]').forEach(b=>b.onclick=e=>{e.preventDefault();TH.me=null;renderThumb()});
  const g=$('#tgrid');g.style.setProperty('--cw',TH.cw+'px');g.style.setProperty('--ar',TH.ar);
  g.classList.toggle('gray',TH.gray);g.classList.toggle('blind',TH.blind);
- g.innerHTML=cellsOrder().map(c=>c.empty?`<div class="tcell empty">${c.empty}</div>`:`<div class="tcell${c.me?' me':''}" style="background-image:url('${c.src.url}')"></div>`).join('');
+ g.innerHTML=cellsOrder().map(c=>c.empty?`<div class="tcell empty">${c.empty}</div>`:`<div class="tcell${c.me?' me':''}" style="background-image:url('${c.src.url}')">${c.src.lab?`<span class="lab">${esc(c.src.lab)}</span>`:''}</div>`).join('');
  renderTStats();
 }
 function imgStats(img){const c=document.createElement('canvas');const W=60,H=Math.max(1,Math.round(60*img.height/img.width));c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(img,0,0,W,H);const d=x.getImageData(0,0,W,H).data;let s=0,s2=0,sat=0,n=W*H;for(let p=0;p<d.length;p+=4){const r=d[p],g=d[p+1],b=d[p+2];const l=(.299*r+.587*g+.114*b)/255;s+=l;s2+=l*l;const mx=Math.max(r,g,b),mn=Math.min(r,g,b);sat+=mx?(mx-mn)/mx:0}const m=s/n;return{bright:m*100,contrast:Math.sqrt(Math.max(0,s2/n-m*m))*100,sat:sat/n*100}}
@@ -642,7 +669,8 @@ $('#tSave').onclick=()=>{
 const THC=[['📱 폰 크기로 봐도 글자가 바로 읽혀요','1초 안에 읽혀야 해요'],['🙈 "내 거 표시 숨기기 + 섞기" 해도 내 썸네일이 눈에 확 들어와요','묻히면 색·글자 크기를 바꿔봐요'],['🛍️ 제품이 뭔지 한눈에 보여요',''],['✂️ 글자 수가 터진 썸네일들이랑 비슷하거나 더 짧아요',''],['⚫ 흑백으로 봐도 글자가 배경이랑 확 구분돼요','흑백에서 안 보이면 대비가 약한 거예요'],['🎯 터진 썸네일들이 공통으로 하는 걸(얼굴, 큰 글자, 전후 비교 등) 나도 했어요','']];
 (function(){const st=store.get('thc',{});$('#thChk').innerHTML=THC.map((t,i)=>`<li class="${st[i]?'done':''}"><label><input type="checkbox" data-i="${i}" ${st[i]?'checked':''}><span><span class="t">${t[0]}</span>${t[1]?`<span class="sub">${t[1]}</span>`:''}</span></label></li>`).join('');
  $$('#thChk input').forEach(cb=>cb.onchange=()=>{const s=store.get('thc',{});s[cb.dataset.i]=cb.checked;store.set('thc',s);cb.closest('li').classList.toggle('done',cb.checked)})})();
-renderThumb();
+loadDefaultThumbs();renderThumb();
+$('#tReset').onclick=()=>{userRefs=false;loadDefaultThumbs();toast('추천 썸네일로 되돌렸어요')};
 
 /* ============ TAB 4: VIDEO ============ */
 const V={file:null,url:null,res:null};
