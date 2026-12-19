@@ -13,7 +13,6 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 b{font-weight:800}
-#v-video{display:none!important}
 .embed .logo{display:none}
 .embed .footer a.solo{display:none}
 header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -161,7 +160,7 @@ table.all small{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}
 .pgbar .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pri),var(--pink));transition:width .2s}
 .pgbar p{margin:8px 0 0;font-size:14px;color:var(--sub);font-weight:600}
 .err{display:none;margin-top:12px}.err.on{display:block}
-.summ{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.summ{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}
 .sc{border-radius:14px;padding:14px;background:#f7f6fb}
 .sc .k{font-size:13px;font-weight:800;color:var(--sub)}
 .sc .v{font-size:24px;font-weight:900;margin-top:4px}
@@ -192,6 +191,24 @@ table.all small{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}
 .flow{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0}
 .flow span{font-size:12.5px;font-weight:800;color:#fff;border-radius:8px;padding:3px 8px}
 .flow em{font-style:normal;color:var(--muted);font-size:12px}
+.cmpv{display:flex;gap:14px;flex-wrap:wrap}
+.cmpv figure{margin:0;flex:1 1 0;max-width:170px;min-width:0;text-align:center}
+.cmpv canvas{width:100%;border-radius:12px;background:#000;display:block}
+.cmpv figcaption{font-size:13.5px;font-weight:800;margin-top:6px}
+.cmpT{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+.cmpT col.c1{width:30%}.cmpT col.c4{width:30px}
+.cmpT th,.cmpT td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.45}
+.cmpT th{font-size:12.5px;color:var(--sub);font-weight:800}
+.cmpT td.k{font-weight:800;word-break:keep-all}
+.cmpT td.v{word-break:keep-all}
+@media(max-width:520px){.cmpT{font-size:12.5px}.cmpT th,.cmpT td{padding:8px 4px}}
+.cmpT tr.warn td{background:var(--warn2)}.cmpT tr.bad td{background:var(--bad2)}
+.hk{display:flex;gap:12px;flex-wrap:wrap}
+.hk .box{flex:1 1 240px;border-radius:14px;padding:14px;background:#f7f6fb}
+.hk .sc2{font-size:34px;font-weight:900}
+.hk .ty{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
+.hk .ty span{font-size:12.5px;font-weight:800;padding:3px 8px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.hk ul{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.55}
 .res-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .res-list li{padding:11px 13px;border-radius:12px;font-size:15px;line-height:1.5}
 .res-list li.ok{background:var(--ok2)}.res-list li.warn{background:var(--warn2)}.res-list li.bad{background:var(--bad2)}.res-list li.info{background:#f3f2f8}
@@ -231,11 +248,12 @@ details.more summary{cursor:pointer;font-weight:800;color:var(--pri);font-size:1
 <body>
 <script>if(new URLSearchParams(location.search).get('embed'))document.documentElement.classList.add('embed')</script>
 <header><div class="hd">
- <div class="logo"><i></i><span>백코치 올리기 전 체크<small>링크 · 음원 · 썸네일</small></span></div>
+ <div class="logo"><i></i><span>백코치 올리기 전 체크<small>링크 · 음원 · 썸네일 · 영상</small></span></div>
  <nav class="tabs">
   <button class="tab on" data-v="link">🔗 링크·문구</button>
   <button class="tab" data-v="check">✅ 채널별 체크</button>
   <button class="tab" data-v="thumb">🖼️ 썸네일 비교</button>
+  <button class="tab" data-v="video">🎬 영상 체크</button>
  </nav>
 </div></header>
 
@@ -397,22 +415,31 @@ details.more summary{cursor:pointer;font-weight:800;color:var(--pri);font-size:1
 <section class="view" id="v-video">
  <div class="hero">
   <h1>🎬 내 영상 체크</h1>
-  <p>내 영상을 올리면 <b>자막이 목소리랑 맞는지</b>, <b>말과 말 사이에 뜸이 없는지</b> 찾아줘요. 대본을 넣으면 <b>잘 터진 영상 대본과 구조가 같은지</b>도 봐줘요.</p>
+  <p>내 영상이랑 <b>잘 된 영상</b>을 같이 올리면 <b>자막 위치·크기, 잘리는 글자, 위에 계속 떠 있는 제목</b>을 나란히 비교해줘요. <b>말 사이 뜸</b>, <b>자막 싱크</b>도 찾아주고, 첫 문장을 넣으면 <b>후킹 점수</b>도 줘요.</p>
   <div class="safe">🔒 영상은 인터넷에 안 올라가요. 내 폰·컴퓨터 안에서만 분석해요.</div>
  </div>
 
  <div class="card">
-  <h2><span class="num">1</span>내 영상 올리기</h2>
-  <p class="desc">캡컷에서 내보낸 mp4를 올려요. <b>음악 넣기 전 파일</b>(목소리만 있는 영상)이어야 뜸을 정확히 찾아요. 대본만 비교하고 싶으면 영상 없이 ②번만 넣어도 돼요.</p>
-  <label class="drop" id="drop-v"><span class="ic">🎬</span><b>내 영상 올리기</b><small>눌러서 고르거나 여기로 끌어다 놓기</small><input type="file" accept="video/*" id="f-v"></label>
-  <div class="hint" id="vname"></div>
+  <div class="ups">
+   <div>
+    <h2><span class="num">1</span>내 영상 올리기</h2>
+    <label class="drop" id="drop-v"><span class="ic">⭐</span><b>내 영상 올리기</b><small>캡컷에서 내보낸 mp4</small><input type="file" accept="video/*" id="f-v"></label>
+    <div class="hint" id="vname"></div>
+   </div>
+   <div>
+    <h2><span class="num">2</span>잘 된 영상 올리기 <span class="hint" style="margin:0;font-weight:600">(비교용)</span></h2>
+    <label class="drop" id="drop-rv"><span class="ic">🔥</span><b>잘 된 영상 올리기</b><small>따라 만들고 싶은 잘 된 영상을 저장해서 올려요</small><input type="file" accept="video/*" id="f-rv"></label>
+    <div class="hint" id="rvname"></div>
+   </div>
+  </div>
+  <p class="hint" style="margin-top:10px">💡 뜸은 <b>음악 넣기 전 파일</b>(목소리만 있는 영상)일 때 제일 정확해요.</p>
  </div>
 
  <div class="card">
-  <h2><span class="num">2</span>대본 넣기 <span class="hint" style="margin:0;font-weight:600">(대본 구조 비교할 때만)</span></h2>
+  <h2><span class="num">3</span>첫 문장(후킹) 넣기 <span class="hint" style="margin:0;font-weight:600">(후킹 점수 볼 때만)</span></h2>
   <div class="scr">
-   <div><b>내 대본</b><textarea class="in" id="s-me" rows="9" placeholder="내 영상 나레이션 대본을 붙여넣어요.&#10;문단(빈 줄)마다 한 덩어리로 봐요."></textarea></div>
-   <div><b>🔥 잘 터진 영상 대본</b><textarea class="in" id="s-ref" rows="9" placeholder="따라 만든 터진 영상의 대본을 붙여넣어요.&#10;(받아쓴 대본이나 레퍼런스 대본)"></textarea></div>
+   <div><b>⭐ 내 영상 첫 문장</b><input class="in" id="hk-me" placeholder="예) 이거 모르고 쓰면 손해예요"></div>
+   <div><b>🔥 잘 된 영상 첫 문장</b> <span class="hint" style="margin:0">(선택)</span><input class="in" id="hk-ref" placeholder="예) 저 이거 사고 욕실 청소 5분 컷이에요"></div>
   </div>
  </div>
 
@@ -424,6 +451,35 @@ details.more summary{cursor:pointer;font-weight:800;color:var(--pri);font-size:1
   <div class="card vonly">
    <h2>📊 결과 한눈에</h2>
    <div class="summ" id="summ"></div>
+  </div>
+
+  <div class="card vonly" id="cmpCard">
+   <h2>🆚 잘 된 영상이랑 화면 비교</h2>
+   <p class="desc">영상 곳곳을 찍어서 <b>글자가 어디에, 얼마나 크게</b> 나오는지 재봤어요. <b>추정값이라</b> 그림을 같이 보면서 확인해요.</p>
+   <div class="cmpv" id="cmpView"></div>
+   <div class="legend" style="margin:8px 0 12px"><span><i style="background:#4f6bff"></i>위에 계속 떠 있는 글자(제목)</span><span><i style="background:#ffd43b"></i>자막 자리</span><span><i style="background:rgba(224,57,79,.45)"></i>인스타 글·버튼에 가리는 곳</span></div>
+   <div style="overflow-x:auto"><table class="cmpT" id="cmpTable"></table></div>
+   <ul class="res-list" id="cmpTips" style="margin-top:12px"></ul>
+  </div>
+
+  <div class="card" id="hookCard">
+   <h2>🎣 후킹 점수 <span class="hint" style="margin:0;font-weight:600">(참고용)</span></h2>
+   <div id="hookBody"></div>
+   <details class="more"><summary>후킹 유형 6가지 보기</summary>
+    <ul class="res-list" style="margin-top:8px">
+     <li class="info"><b>결과형</b> "이거 하나 바꿨는데 정리 시간이 절반으로 줄었어요"</li>
+     <li class="info"><b>문제형</b> "냉장고 정리해도 며칠 뒤면 다시 엉망이 되죠?"</li>
+     <li class="info"><b>손해형</b> "이 기능 모르고 쓰면 절반밖에 활용 못 해요"</li>
+     <li class="info"><b>반전형</b> "비싼 제품보다 오히려 이게 더 편했어요"</li>
+     <li class="info"><b>질문형</b> "이 중에서 가장 먼저 버려야 하는 물건이 뭔지 아세요?"</li>
+     <li class="info"><b>숫자형</b> "30개 써보고 남긴 제품은 딱 세 개뿐이에요"</li>
+    </ul>
+    <p class="hint">출처: 백코치 무료자료 「쇼츠 제작 가이드」 후킹 유형</p>
+   </details>
+  </div>
+
+  <div class="card vonly">
+   <h2>⏸️ 말과 말 사이 뜸</h2>
    <div class="vbox">
     <div class="vplayer"><video id="vp" controls playsinline></video>
      <div class="row" style="margin-top:8px;justify-content:center"><label class="hint" style="margin:0"><input type="checkbox" id="slow"> 0.5배속으로 보기</label></div>
@@ -433,14 +489,12 @@ details.more summary{cursor:pointer;font-weight:800;color:var(--pri);font-size:1
      <div class="tl" id="tl"><canvas id="tlc"></canvas><div class="ph" id="ph"></div></div>
      <div class="legend"><span><i style="background:#4f6bff"></i>말하는 부분</span><span><i style="background:#e0394f"></i>뜸 (너무 오래 조용)</span><span><i style="background:#ffd43b"></i>자막 바뀌는 곳</span></div>
      <div class="row" style="margin-top:12px"><b>뜸 기준</b><select class="in" id="gapTh" style="width:auto"><option value="0.3">0.3초 넘게 조용하면</option><option value="0.4">0.4초 넘게 조용하면</option><option value="0.5" selected>0.5초 넘게 조용하면</option><option value="0.7">0.7초 넘게 조용하면</option><option value="1">1초 넘게 조용하면</option></select></div>
-     <h3 style="margin:18px 0 4px;font-size:17px">⏸️ 말과 말 사이 뜸</h3>
-     <p class="desc" style="margin:0 0 8px">빨간 칸이 뜸이에요. ▶를 누르면 그 앞뒤를 들려줘요. 캡컷에서 그 부분을 잘라내면 돼요.</p>
+     <p class="desc" style="margin:12px 0 8px">빨간 칸이 뜸이에요. ▶를 누르면 그 앞뒤를 들려줘요. 캡컷에서 그 부분을 잘라내면 돼요.</p>
      <div id="gapNote"></div>
      <div class="list" id="gapList"></div>
     </div>
    </div>
   </div>
-
 
   <div class="card vonly">
    <h2>💬 자막이랑 목소리 맞는지</h2>
@@ -459,27 +513,6 @@ details.more summary{cursor:pointer;font-weight:800;color:var(--pri);font-size:1
     <b>🎧 자막 한 줄씩 들어보기</b>
     <p class="desc" style="margin:4px 0 0">자동 체크는 <b>쉬었다가 말할 때</b>만 볼 수 있어요. 쉬지 않고 이어 말하는 곳은 여기서 한 줄씩 ▶ 눌러서 <b>자막 글자랑 목소리가 같은지</b> 들어봐요.</p>
     <div class="list" id="lineList"></div>
-   </div>
-  </div>
-
-  <div class="card" id="scrCard">
-   <h2>🧩 대본 구조 비교</h2>
-   <p class="desc">대본을 덩어리(문단)로 나눠서 역할을 붙였어요. 역할이 틀렸으면 색깔 버튼을 눌러 바꿔요. 바꾸면 결과도 바로 바뀌어요.</p>
-   <div id="scrEmpty" class="note blue">위 ②번에 <b>내 대본</b>과 <b>잘 터진 영상 대본</b>을 둘 다 넣고 다시 체크하면 구조를 비교해줘요.</div>
-   <div id="scrBody" class="hidden">
-    <ul class="res-list" id="scrRes"></ul>
-    <div style="margin-top:14px"><b>흐름 비교</b>
-     <div class="hint" style="margin-top:6px">🔥 터진 영상</div><div class="flow" id="flowRef"></div>
-     <div class="hint">⭐ 내 대본</div><div class="flow" id="flowMe"></div>
-    </div>
-    <div class="scr" style="margin-top:14px">
-     <div><b>⭐ 내 대본</b><div class="beats" id="beatsMe"></div></div>
-     <div><b>🔥 터진 영상 대본</b><div class="beats" id="beatsRef"></div></div>
-    </div>
-    <details class="more"><summary>🤖 ChatGPT로 더 자세히 비교하기 (질문 복사)</summary>
-     <p class="hint">버튼을 누르고 ChatGPT에 붙여넣기만 하면 돼요.</p>
-     <button class="btn" id="gptCopy">📋 질문 복사하기</button>
-    </details>
    </div>
   </div>
  </div>
@@ -501,7 +534,7 @@ const MEM={};const store={get(k,d){try{const v=localStorage.getItem('bcchk_'+k);
 /* tabs */
 function showTab(v){$$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));history.replaceState(null,'','#'+v);window.scrollTo(0,0)}
 $$('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.v));
-if(['link','check','thumb'].includes(location.hash.slice(1)))showTab(location.hash.slice(1));
+if(['link','check','thumb','video'].includes(location.hash.slice(1)))showTab(location.hash.slice(1));
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const el=$(b.dataset.copy);if(!el)return;const ok=await copyText(el.innerText.trim());toast(ok?'복사했어요! 붙여넣기 하세요':'복사가 안 됐어요. 길게 눌러 복사해 주세요')});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g){e.preventDefault();showTab(g.dataset.goto)}});
 
@@ -568,9 +601,9 @@ renderCh();
 /* ============ TAB 2 ============ */
 const CK={
  common:{t:'🎬 공통 (어느 채널이든 올리기 전)',items:[
-  ['자막이 목소리랑 딱 맞아요','말 시작할 때 자막도 같이 바뀌어요'],
-  ['말과 말 사이에 뜸(조용한 틈)이 없어요','첫 말도 바로 시작해요'],
-  ['대본이 잘 터진 영상 대본이랑 구조가 같아요','후킹 → 상황 → 제품 → 장점 → 댓글 유도 순서'],
+  ['자막이 목소리랑 딱 맞아요','말 시작할 때 자막도 같이 바뀌어요','video'],
+  ['말과 말 사이에 뜸(조용한 틈)이 없어요','첫 말도 바로 시작해요','video'],
+  ['첫 문장 후킹이 손해형·결과형·질문형 같은 유형에 맞아요','🎬 영상 체크에서 후킹 점수 확인','video'],
   ['썸네일을 터진 썸네일들 사이에 놓고 비교했어요','폰 크기에서도 글자가 바로 읽혀요','thumb'],
   ['머닝 상품 제목에 영상 번호를 붙였어요','예: [12] 욕실 스프레이','link'],
   ['채널별 링크 · 대가성 문구 위치를 확인했어요','헷갈리면 🔗 링크·문구 탭','link']]},
@@ -686,6 +719,11 @@ const V={file:null,url:null,res:null};
 function setVideo(f){if(!f)return;if(!f.type.startsWith('video/')&&!/\.(mp4|mov|m4v|webm)$/i.test(f.name)){toast('영상 파일을 올려주세요');return}
  if(V.url)URL.revokeObjectURL(V.url);V.file=f;V.url=URL.createObjectURL(f);V.res=null;$('#vname').innerHTML='✅ <b>'+esc(f.name)+'</b> ('+(f.size/1048576).toFixed(1)+'MB)'}
 $('#f-v').onchange=e=>setVideo(e.target.files[0]);
+const RV={file:null,url:null};
+function setRefVideo(f){if(!f)return;if(!f.type.startsWith('video/')&&!/\.(mp4|mov|m4v|webm)$/i.test(f.name)){toast('영상 파일을 올려주세요');return}
+ if(RV.url)URL.revokeObjectURL(RV.url);RV.file=f;RV.url=URL.createObjectURL(f);RV.lay=null;$('#rvname').innerHTML='✅ <b>'+esc(f.name)+'</b> ('+(f.size/1048576).toFixed(1)+'MB)'}
+$('#f-rv').onchange=e=>setRefVideo(e.target.files[0]);
+bindDrop($('#drop-rv'),fs=>setRefVideo(fs[0]));
 bindDrop($('#drop-v'),fs=>setVideo(fs[0]));
 
 function once(el,ev,ms=15000){return new Promise((res,rej)=>{let to;const h=()=>{clearTimeout(to);el.removeEventListener(ev,h);el.removeEventListener('error',eh);res()};const eh=()=>{clearTimeout(to);el.removeEventListener(ev,h);el.removeEventListener('error',eh);rej(new Error('load'))};el.addEventListener(ev,h);el.addEventListener('error',eh);to=setTimeout(()=>{el.removeEventListener(ev,h);el.removeEventListener('error',eh);rej(new Error('timeout'))},ms)})}
@@ -773,20 +811,24 @@ function pickBand(fr,onsets){
 }
 
 $('#goV').onclick=async()=>{
+ const hasHook=$('#hk-me').value.trim()||$('#hk-ref').value.trim();
  if(!V.file){
-  if($('#s-me').value.trim()&&$('#s-ref').value.trim()){$$('.vonly').forEach(e=>e.classList.add('hidden'));renderScript();$('#vRes').classList.remove('hidden');$('#scrCard').scrollIntoView({behavior:'smooth',block:'start'});toast('영상 없이 대본만 비교했어요');return}
-  toast('먼저 ①번에 내 영상을 올려주세요 (대본만 비교하려면 대본 2개를 넣어요)');$('#drop-v').scrollIntoView({behavior:'smooth',block:'center'});return}
+  if(hasHook){$$('.vonly').forEach(e=>e.classList.add('hidden'));renderHook();$('#vRes').classList.remove('hidden');$('#hookCard').scrollIntoView({behavior:'smooth',block:'start'});toast('영상 없이 후킹 점수만 봤어요');return}
+  toast('먼저 ①번에 내 영상을 올려주세요');$('#drop-v').scrollIntoView({behavior:'smooth',block:'center'});return}
  $$('.vonly').forEach(e=>e.classList.remove('hidden'));
  const btn=$('#goV'),pg=$('#pg'),bar=pg.querySelector('i'),msg=pg.querySelector('p'),err=$('#vErr');
  err.classList.remove('on');btn.disabled=true;pg.classList.add('on');
  try{
   const key=V.file.name+V.file.size+V.file.lastModified;
+  const hasRef=!!RV.file;const W1=hasRef?0.62:0.85;
   if(!V.res||V.res.key!==key){
    msg.textContent='소리 분석 중…';bar.style.width='3%';
    let au;try{au=await analyzeAudio(V.file)}catch(e){au=null}
-   const fr=await analyzeFrames(V.url,p=>{bar.style.width=(5+p*93).toFixed(0)+'%';msg.textContent='자막 위치 찾는 중… '+Math.round(p*100)+'%'});
+   const fr=await analyzeFrames(V.url,p=>{bar.style.width=(5+p*W1*70).toFixed(0)+'%';msg.textContent='내 영상 자막 찾는 중… '+Math.round(p*100)+'%'});
    V.res={key,au,fr,bandOverride:null};
   }
+  if(!V.res.lay){V.res.lay=await analyzeLayout(V.url,p=>{bar.style.width=(5+W1*70+p*W1*30).toFixed(0)+'%';msg.textContent='내 영상 글자 위치 재는 중… '+Math.round(p*100)+'%'})}
+  if(hasRef){const rk=RV.file.name+RV.file.size+RV.file.lastModified;if(!RV.lay||RV.key!==rk){RV.key=rk;RV.lay=await analyzeLayout(RV.url,p=>{bar.style.width=(5+W1*100+p*(95-W1*100)).toFixed(0)+'%';msg.textContent='잘 된 영상 글자 위치 재는 중… '+Math.round(p*100)+'%'})}}
   bar.style.width='100%';msg.textContent='완료!';
   await renderVideo();
   setTimeout(()=>pg.classList.remove('on'),600);
@@ -818,22 +860,27 @@ async function renderVideo(partial){
  if(!partial||$('#bandSel').options.length<2){
   const sel=$('#bandSel');sel.innerHTML='<option value="auto">자동으로 찾기</option>'+Array.from({length:NB},(_,b)=>`<option value="${b}">화면 위에서 ${b*5}~${b*5+10}%</option>`).join('');sel.value=r.bandOverride==null?'auto':r.bandOverride;
  }
- const pk=pickBand(fr,onsets);const band=r.bandOverride!=null?r.bandOverride:pk.band;
+ const pk=pickBand(fr,onsets);let band=r.bandOverride!=null?r.bandOverride:pk.band;
+ const laySub=r.lay&&r.lay.sub;let fromLay=false;
+ if(r.bandOverride==null&&(pk.score<0.12||pk.band<0)&&laySub){band=Math.max(0,Math.min(NB-1,Math.round(((laySub.y0+laySub.y1)/2-0.05)/0.05)));fromLay=true}
  const sync=band>=0&&onsets.length?matchSync(onsets,fr.events[band],fr.step):[];
  const syncBad=sync.filter(s=>s.st==='late'||s.st==='early');const syncNone=sync.filter(s=>s.st==='none');
  const okD=sync.filter(s=>s.st!=='none'&&s.d!=null).map(s=>s.d);const offset=okD.length>=3?median(okD):0;
- const weakBand=r.bandOverride==null&&(pk.score<0.12||band<0);
+ const weakBand=r.bandOverride==null&&!fromLay&&(pk.score<0.12||band<0);
 
  // summary
  const S=[];
  if(!au||au.none){S.push(['bad','말 사이 뜸','?','소리를 못 읽었어요'])}
  else S.push([gaps.length?'warn':'ok','말 사이 뜸',gaps.length+'곳',gaps.length?th+'초 넘게 조용한 곳':'뜸 없이 잘 이어져요']);
  S.push([first==null?'bad':first>0.5?'warn':'ok','첫 말 시작',first==null?'-':f1(first)+'초',first==null?'':first>0.5?'첫 말이 늦어요. 앞을 잘라요':'바로 시작해요']);
- if(!sync.length)S.push(['bad','자막 싱크','?','자막 위치를 골라주세요']);
+ if(!sync.length)S.push(['bad','자막 싱크','?',!onsets.length?'말소리를 못 찾아서 못 쟀어요':'아래에서 자막 위치를 골라주세요']);
  else S.push([syncBad.length?'warn':'ok','자막 싱크',syncBad.length?syncBad.length+'곳 의심':'잘 맞음',syncBad.length?'말 시작과 자막이 어긋나 보여요':'쉬었다 말할 때 자막도 같이 바뀌어요']);
- const sr=scriptResult();
- if(sr)S.push([sr.match>=80?'ok':sr.match>=55?'warn':'bad','대본 구조',sr.match+'%','터진 대본과 흐름 일치']);
- else S.push(['','대본 구조','-','대본 2개 넣으면 비교']);
+ const hk=hookScore($('#hk-me').value);
+ if(hk)S.push([hk.s>=80?'ok':hk.s>=60?'warn':'bad','후킹 점수',hk.s+'점',hk.types.length?hk.types.join('·'):'후킹 유형이 안 보여요']);
+ else S.push(['','후킹 점수','-','③번에 첫 문장 넣으면 점수']);
+ const cmpN=renderCompare();
+ if(cmpN==null)S.push(['','잘 된 영상 비교','-','②번에 잘 된 영상 올리면 비교']);
+ else S.push([cmpN?'warn':'ok','잘 된 영상 비교',cmpN?cmpN+'곳 달라요':'비슷해요',cmpN?'아래 🆚 비교표를 봐요':'자막·제목 자리가 비슷해요']);
  $('#summ').innerHTML=S.map(s=>`<div class="sc ${s[0]}"><div class="k">${s[1]}</div><div class="v">${s[2]}</div><div class="s">${s[3]}</div></div>`).join('');
 
  // timeline
@@ -878,7 +925,7 @@ async function renderVideo(partial){
  renderLines(band);
  $$('[data-play]').forEach(b=>b.onclick=()=>{const[a,c]=b.dataset.play.split(',').map(Number);playSeg(a,c)});
 
- renderScript();
+ renderHook();
 }
 
 
@@ -899,87 +946,117 @@ async function renderLines(band){
  box.innerHTML=imgs.map((u,i)=>{const a=ev[i],b=i+1<ev.length?ev[i+1]:dur;return `<div class="it"><span class="t">${fmtT(a)}</span><img src="${u}" style="width:auto;height:auto;max-width:260px;flex:1 1 160px;min-width:0;object-fit:contain"><button class="btn sm" data-play="${a},${b}">▶ 듣기</button></div>`}).join('')+(ev.length>80?'<div class="hint">앞 80줄만 보여줘요.</div>':'');
  $$('#lineList [data-play]').forEach(b=>b.onclick=()=>{const[a,c]=b.dataset.play.split(',').map(Number);playSeg(a,c)});
 }
-/* ---- script structure ---- */
-const ROLES={
- hook:{n:'후킹',c:'#e0394f'},
- story:{n:'상황·계기',c:'#8b5cf6'},
- problem:{n:'고민·불편',c:'#d9770b'},
- product:{n:'제품·사용법',c:'#4f6bff'},
- benefit:{n:'효과·장점',c:'#1f9d6f'},
- reaction:{n:'주변 반응',c:'#0ea5b7'},
- price:{n:'가격·혜택',c:'#b45309'},
- cta:{n:'댓글 유도',c:'#262238'}
-};
-const KW={
- cta:['나도','댓글','남겨','링크','프로필','필요하신','궁금하신','원하시는','dm','디엠'],
- price:['가격','값','저렴','싸','할인','가성비','만원','천원','만 원','천 원','원대','원이','원밖에','세일','특가'],
- reaction:['남편도','아이들도','애들도','엄마도','다들','물어보','물어봐','칭찬','반응','리뷰','후기','만족','재구매','품절','난리','놀라','부러워'],
- story:['얼마 전','며칠 전','지난번','친구','언니','엄마가','시어머니','이모','남편이','동생','맘카페','추천','놀러','갔는데','갔더니','하더니','더니','라는 거예요','라는 거','알려줬','알려주','보여주','물어봤더니','우연히'],
- problem:['불편','귀찮','힘들','맨날','매번','고민','스트레스','짜증','없어서','안 돼','안돼','냄새','곰팡이','더러','지저분','자리도','공간이','부족','걱정','문제','엉망','골치','답답'],
- benefit:['편한','편해','편하','좋아','좋더라','좋은','깔끔','절대','훨씬','금방','쉽','대박','신기','튼튼','가볍','유용','쏙','싹','확','완벽','딱','최고','강추','효과','뽀송','반짝'],
- product:['이거','이건','이게','이걸','바로','하면 돼','넣고','넣어','뿌리','뿌려','붙이','붙여','걸어','끼우','끼워','깔아','사용','쓰는','방법','버튼','하나로','달아','올려','눌러']
-};
-function splitBeats(txt){
- txt=(txt||'').replace(/\r/g,'').trim();if(!txt)return [];
- let paras=txt.split(/\n\s*\n+/).map(s=>s.replace(/\n+/g,' ').trim()).filter(Boolean);
- if(paras.length<3){const lines=txt.split(/\n+/).map(s=>s.trim()).filter(Boolean);if(lines.length>=3)paras=lines;}
- if(paras.length<3){paras=txt.replace(/\n+/g,' ').split(/(?<=[.!?…])\s+|(?<=요[.!?]?)\s+(?=[^\s])/).map(s=>s.trim()).filter(Boolean)}
- return paras;
+/* ---- layout: where text sits (fixed title / subtitle) ---- */
+async function analyzeLayout(url,prog){
+ const v=await openVideo(url);const dur=v.duration,vw=v.videoWidth||9,vh=v.videoHeight||16;
+ if(!isFinite(dur)||dur<=0)throw new Error('dur');
+ const W=240,H=Math.max(60,Math.round(W*vh/vw));
+ const c=document.createElement('canvas');c.width=W;c.height=H;const cx=c.getContext('2d',{willReadFrequently:true});
+ const N=Math.max(10,Math.min(36,Math.round(dur/0.7)));
+ const F=[];let prev=null;const diffs=[];
+ const gapR=Math.max(2,Math.round(H*0.008)),minH=Math.max(2,Math.round(H*0.012)),maxH=Math.round(H*0.14);
+ for(let i=0;i<N;i++){
+  const t=Math.min(dur-0.05,(i+0.5)*dur/N);await seek(v,t);cx.drawImage(v,0,0,W,H);
+  const d=cx.getImageData(0,0,W,H).data;const L=new Float32Array(W*H);
+  for(let p=0,q=0;p<d.length;p+=4,q++)L[q]=(.299*d[p]+.587*d[p+1]+.114*d[p+2])/255;
+  const E=new Uint8Array(W*H),dens=new Float32Array(H),x0=new Int16Array(H).fill(W),x1=new Int16Array(H).fill(-1);
+  for(let y=0;y<H;y++){let n=0;for(let x=1;x<W;x++){if(Math.abs(L[y*W+x]-L[y*W+x-1])>0.25){E[y*W+x]=1;n++;if(x<x0[y])x0[y]=x;if(x>x1[y])x1[y]=x}}dens[y]=n/W}
+  const sm=new Float32Array(H);for(let y=0;y<H;y++){let a=0,k=0;for(let j=-1;j<=1;j++)if(y+j>=0&&y+j<H){a+=dens[y+j];k++}sm[y]=a/k}
+  const bands=[];let cur=null;
+  for(let y=0;y<H;y++){if(sm[y]>0.07){if(cur&&y-cur[1]<=gapR)cur[1]=y;else{cur=[y,y];bands.push(cur)}}}
+  const B=bands.filter(b=>b[1]-b[0]+1>=minH&&b[1]-b[0]+1<=maxH).map(b=>{const col=new Uint16Array(W);for(let y=b[0];y<=b[1];y++)for(let x=1;x<W;x++)if(Math.abs(L[y*W+x]-L[y*W+x-1])>0.55)col[x]++;const runs=[];let rr=null;const gp=Math.round(W*0.035);for(let x=0;x<W;x++){if(col[x]){if(rr&&x-rr[1]<=gp)rr[1]=x;else{rr=[x,x,0];runs.push(rr)}rr[2]+=col[x]}}let bst=null;runs.forEach(q=>{if(!bst||q[2]>bst[2])bst=q});const a=bst?bst[0]:W/2,z=bst?bst[1]:W/2;return {y0:b[0]/H,y1:(b[1]+1)/H,x0:a/W,x1:(z+1)/W,w:bst?(z-a+1)/W:0}});
+  if(prev){let g=0;for(let q=0;q<L.length;q++)g+=Math.abs(L[q]-prev[q]);diffs.push(g/L.length)}
+  prev=L;F.push({t,B,E,img:c.toDataURL('image/jpeg',.72)});
+  if(i%3===0)prog(i/N);
+ }
+ v.removeAttribute('src');v.load();v.remove();
+ const cov=new Float32Array(H);F.forEach(f=>f.B.forEach(b=>{for(let y=Math.floor(b.y0*H);y<Math.min(H,Math.ceil(b.y1*H));y++)cov[y]++}));for(let y=0;y<H;y++)cov[y]/=N;
+ const regs=[];let r=null;
+ for(let y=0;y<H;y++){if(cov[y]>=0.3){if(r&&y-r[1]<=Math.round(H*0.02))r[1]=y;else{r=[y,y];regs.push(r)}}}
+ const RG=regs.map(([a,b])=>{let cs=0;for(let y=a;y<=b;y++)cs+=cov[y];
+  let js=0,jn=0;const kk=Math.max(1,Math.ceil(4/(dur/N)));for(let i=kk;i<F.length;i++){let I=0,U=0;const A=F[i-kk].E,Bm=F[i].E;for(let y=a;y<=b;y++)for(let x=0;x<W;x++){const q=y*W+x;if(A[q]|Bm[q]){U++;if(A[q]&Bm[q])I++}}if(U>W*0.02){js+=I/U;jn++}}
+  return {y0:a/H,y1:(b+1)/H,cov:cs/(b-a+1),stab:jn?js/jn:0}});
+ RG.forEach(g=>{const ws=[];F.forEach(f=>f.B.forEach(b=>{if(b.y1>g.y0&&b.y0<g.y1)ws.push(b.w)}));g.w=ws.length?median(ws):0});
+ const fixed=RG.filter(x=>x.stab>=0.35&&x.cov>=0.5&&x.w>=0.2);
+ const title=fixed.filter(x=>x.y1<=0.55).sort((a,b)=>a.y0-b.y0)[0]||null;
+ const others=RG.filter(x=>!fixed.includes(x)&&x.stab<0.35);
+ const sub=others.sort((a,b)=>b.cov*(b.y1-b.y0)-a.cov*(a.y1-a.y0))[0]||null;
+ const ov=(b,g)=>g&&b.y1>g.y0-0.01&&b.y0<g.y1+0.01;
+ let hs=[],ln=[],pres=0,clipF=0,txtF=0;const clipEx=[];
+ F.forEach(f=>{const sb=f.B.filter(b=>ov(b,sub));if(sb.length){pres++;ln.push(sb.length);sb.forEach(b=>hs.push(b.y1-b.y0))}
+  const rel=f.B.filter(b=>ov(b,sub)||ov(b,title));if(rel.length){txtF++;const cb=rel.find(b=>b.x0<0.015||b.x1>0.985);if(cb){clipF++;clipEx.push([+f.t.toFixed(1),+cb.x0.toFixed(2),+cb.x1.toFixed(2),+cb.y0.toFixed(2)])}}});
+ const dm=median(diffs);let cuts=0;for(let i=0;i<diffs.length;i++){if(diffs[i]>Math.max(0.1,dm*3.5)&&diffs[i]>=(diffs[i-1]||0)&&diffs[i]>=(diffs[i+1]||0))cuts++}
+ let pi=0,ps=-9;F.forEach((f,i)=>{const sc=(f.B.some(b=>ov(b,sub))?2:0)+(f.B.some(b=>ov(b,title))?1:0)-Math.abs(i/N-0.45);if(sc>ps){ps=sc;pi=i}});
+ return {dur,vw,vh,N,title,sub,subH:hs.length?median(hs):0,subLines:ln.length?median(ln):0,subPres:pres/N,clip:txtF?clipF/txtF:0,cutsPer10:Math.min(cuts,N)/dur*10,poster:F[pi].img};
 }
-function classify(beats){
- return beats.map((b,i)=>{
-  const s=b.toLowerCase();
-  if(i===0)return 'hook';
-  if(i>=beats.length-2&&KW.cta.some(k=>s.includes(k)))return 'cta';
-  let best='product',bs=0;
-  for(const r of ['price','reaction','story','problem','benefit','product']){let sc=0;for(const k of KW[r])if(s.includes(k))sc++;if(r==='product')sc*=0.8;if(sc>bs){bs=sc;best=r}}
-  return best;
- });
+const pc=x=>Math.round(x*100)+'%';
+const HIDE_Y=0.8;
+function drawLay(cv,l){
+ const im=new Image();im.onload=()=>{const w=300,h=Math.round(w*l.vh/l.vw);cv.width=w;cv.height=h;const g=cv.getContext('2d');g.drawImage(im,0,0,w,h);
+  g.fillStyle='rgba(224,57,79,.38)';g.fillRect(0,h*HIDE_Y,w,h*(1-HIDE_Y));g.fillRect(w*0.84,h*0.55,w*0.16,h*(HIDE_Y-0.55));
+  const box=(rg,stroke,fill,label)=>{if(!rg)return;const y=rg.y0*h,hh=(rg.y1-rg.y0)*h;g.fillStyle=fill;g.fillRect(2,y,w-4,hh);g.lineWidth=4;g.strokeStyle=stroke;g.strokeRect(2,y,w-4,hh);g.font='bold 22px sans-serif';const tw=g.measureText(label).width;g.fillStyle=stroke;g.fillRect(6,y-28<0?y+hh:y-28,tw+14,28);g.fillStyle=stroke==='#ffd43b'?'#222':'#fff';g.fillText(label,13,(y-28<0?y+hh:y-28)+21)};
+  box(l.title,'#4f6bff','rgba(79,107,255,.18)','제목');box(l.sub,'#ffd43b','rgba(255,212,59,.18)','자막')};
+ im.src=l.poster;
 }
-const SC={me:null,ref:null};
-function getScripts(){
- const a=$('#s-me').value,b=$('#s-ref').value;
- for(const [k,t] of [['me',a],['ref',b]]){if(!SC[k]||SC[k].src!==t){const beats=splitBeats(t);SC[k]={src:t,beats,roles:classify(beats)}}}
- return SC;
+function renderCompare(){
+ const me=V.res&&V.res.lay;if(!me)return null;const rf=RV.file&&RV.lay?RV.lay:null;
+ $('#cmpView').innerHTML=`<figure><canvas id="cvMe"></canvas><figcaption>⭐ 내 영상</figcaption></figure>`+(rf?`<figure><canvas id="cvRef"></canvas><figcaption>🔥 잘 된 영상</figcaption></figure>`:`<div class="note blue" style="flex:1;min-width:200px;align-self:center">②번에 <b>잘 된 영상</b>도 올리고 다시 체크하면 옆에 나란히 비교해줘요.</div>`);
+ drawLay($('#cvMe'),me);if(rf)drawLay($('#cvRef'),rf);
+ const rows=[],tips=[];let diff=0;
+ const tV=l=>l.title?`있어요<br><small>위에서 ${pc(l.title.y0)}~${pc(l.title.y1)}</small>`:'없어요';
+ const sPos=l=>l.sub?(l.sub.y0+l.sub.y1)/2:null;
+ const add=(k,a,b,st,tip)=>{rows.push([k,a,b,st]);if(st==='warn'||st==='bad'){diff++;if(tip)tips.push([st,tip])}};
+ // 1 title
+ {let st='',tip='';if(rf){if(!!me.title!==!!rf.title){st='warn';tip=me.title?'⚠️ 내 영상은 <b>위에 제목이 계속 떠 있는데</b>, 잘 된 영상은 없어요. 제목을 빼거나 처음 몇 초만 보이게 해봐요.':'⚠️ 잘 된 영상은 <b>위에 제목을 계속 띄워둬요</b>. 내 영상엔 없어요.'}else if(me.title&&rf.title&&Math.abs(me.title.y0-rf.title.y0)>0.08){st='warn';tip=`⚠️ 위 제목 자리가 달라요. 잘 된 영상은 위에서 <b>${pc(rf.title.y0)}</b>, 내 거는 <b>${pc(me.title.y0)}</b>부터예요.`}else st='ok'}
+  if(me.title&&me.title.y0<0.06){st='bad';tip='❌ 제목이 <b>맨 위에 딱 붙어</b> 있어요. 릴스 맨 위 글자·아이콘에 가려요. 조금 내려요.'}
+  add('위에 계속 떠 있는 제목',tV(me),rf?tV(rf):'-',st,tip)}
+ // 2 subtitle position
+ {const a=sPos(me),b=rf?sPos(rf):null;let st='',tip='';
+  if(a!=null&&a>=HIDE_Y-0.02){st='bad';tip='❌ 자막이 <b>너무 아래</b>예요. 인스타 설명글·계정 이름에 가려요. 위로 올려요.'}
+  else if(rf&&a!=null&&b!=null){if(Math.abs(a-b)>0.07){st='warn';tip=`⚠️ 자막 자리가 달라요. 잘 된 영상은 위에서 <b>${pc(b)}</b>, 내 거는 <b>${pc(a)}</b>예요. ${a>b?'조금 올려봐요':'조금 내려봐요'}.`}else st='ok'}
+  if(a==null&&rf)st='warn',tip=tip||'⚠️ 내 영상에서 자막 자리를 못 찾았어요. 자막이 너무 작거나 흐리면 못 찾아요. 그림을 보고 확인해요.';
+ add('자막 자리',a==null?'못 찾음':'위에서 '+pc(a),rf?(b==null?'못 찾음':'위에서 '+pc(b)):'-',st,tip)}
+ // 3 subtitle size
+ {const a=me.subH,b=rf?rf.subH:0;let st='',tip='';
+  if(rf&&a&&b){const q=a/b;if(q<0.8){st='warn';tip=`⚠️ 자막 글자가 잘 된 영상보다 <b>작아요</b> (약 ${Math.round(q*100)}% 크기). 폰에서 바로 읽히게 키워봐요.`}else if(q>1.3){st='warn';tip=`⚠️ 자막 글자가 잘 된 영상보다 <b>커요</b> (약 ${Math.round(q*100)}% 크기). 화면을 너무 가리지 않게 줄여봐요.`}else st='ok'}
+  const f=x=>x?`화면 높이의 ${(x*100).toFixed(1)}%`:'-';add('자막 글자 크기',f(a),rf?f(b):'-',st,tip)}
+ // 4 lines
+ {const a=me.subLines,b=rf?rf.subLines:0;let st='';let tip='';if(rf&&a&&b){if(a>b){st='warn';tip=`⚠️ 자막이 한 번에 <b>${a}줄</b>씩 나와요. 잘 된 영상은 ${b}줄이에요. 짧게 끊어봐요.`}else st='ok'}
+  add('자막 줄 수',a?a+'줄':'-',rf?(b?b+'줄':'-'):'-',st,tip)}
+ // 5 clipping
+ {const a=me.clip,b=rf?rf.clip:0;const st=a>0.2?'bad':a>0.1?'warn':'ok';add('양옆 잘린 글자',a>0.1?`${pc(a)} 장면에서 의심`:'없어요',rf?(b>0.1?`${pc(b)} 장면에서 의심`:'없어요'):'-',st,a>0.1?'❌ 글자가 <b>화면 양옆 끝에 닿아</b> 잘려 보여요. 글자를 줄이거나 줄을 나눠요.':'')}
+ // 7 length
+ add('영상 길이',f1(me.dur)+'초',rf?f1(rf.dur)+'초':'-','','');
+ const sym=st=>st==='ok'?'✅':st==='warn'?'⚠️':st==='bad'?'❌':'';
+ $('#cmpTable').innerHTML=`<colgroup><col class="c1"><col><col><col class="c4"></colgroup><tr><th>항목</th><th>⭐ 내 영상</th><th>🔥 잘 된 영상</th><th></th></tr>`+rows.map(r=>`<tr class="${r[3]}"><td class="k">${r[0]}</td><td class="v">${r[1]}</td><td class="v">${r[2]}</td><td>${sym(r[3])}</td></tr>`).join('');
+ $('#cmpTips').innerHTML=tips.length?tips.map(t=>`<li class="${t[0]}">${t[1]}</li>`).join(''):(rf?'<li class="ok">✅ 자막·제목 자리랑 크기가 잘 된 영상이랑 비슷해요!</li>':'');
+ return rf?diff:null;
 }
-function compress(roles){const o=[];roles.forEach(r=>{if(o[o.length-1]!==r)o.push(r)});return o}
-function lcs(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},()=>new Array(n+1).fill(0));for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=a[i-1]===b[j-1]?d[i-1][j-1]+1:Math.max(d[i-1][j],d[i][j-1]);return d[m][n]}
-function scriptResult(){
- const s=getScripts();if(!s.me.beats.length||!s.ref.beats.length)return null;
- const fa=compress(s.me.roles),fb=compress(s.ref.roles);
- const match=Math.round(lcs(fa,fb)/Math.max(fa.length,fb.length)*100);
- return {match,fa,fb};
+/* ---- hook score ---- */
+const HOOK=[
+ ['손해형',/모르(면|고|시면|셨)|손해|후회|버리(지|기 ?전|세요)|아직도|절대|(하지|사지|쓰지|버리지) ?마세요|낭비|헛돈|돈 ?버리|놓치|안 ?하면|큰일|잘못/],
+ ['결과형',/(바꿨|바꾸고|샀|사고|썼|쓰고|들였|들이고|하고 ?나서|덕분에|하나로).{0,14}(는데|더니|니까|요|다|어요)|줄었|끝내|끝나|컷|사라졌|달라졌|해결|편해졌|없어졌|필요 ?없/],
+ ['문제형',/(매번|맨날|자꾸|항상|늘|계속).{0,16}(죠|잖아요|나요|요\?)|불편|귀찮|짜증|스트레스|엉망|지저분|냄새|곰팡이|고민|힘들/],
+ ['반전형',/오히려|알고 ?보니|의외로|생각보다|(비싼|좋은).{0,10}보다|싼 ?게|반전|사실은|인 ?줄 ?알았/],
+ ['질문형',/\?|뭔지|아세요|아시나요|알아요|있나요|있으세요|어떻게|뭘까|뭐게/],
+ ['숫자형',/\d|딱 ?(한|두|세)|(한|두|세|네|다섯) ?(개|가지|번|명)|1위|top|best|베스트/i]
+];
+function hookScore(t){t=(t||'').trim();if(!t)return null;const len=t.replace(/\s/g,'').length;
+ const types=HOOK.filter(h=>h[1].test(t)).map(h=>h[0]);const tips=[];let s=types.length?50+Math.min(2,types.length-1)*8:15;
+ if(len<=18)s+=30;else if(len<=26)s+=22;else if(len<=35){s+=10;tips.push('조금 길어요. 3초 안에 읽히게 <b>20자 안쪽</b>으로 줄여봐요')}else tips.push('너무 길어요. <b>20자 안쪽</b>으로 줄여요');
+ if(/\d[\d,]*\s?원|만 ?원|천 ?원|%|할인|최저가/.test(t)){s-=12;tips.push('가격·할인은 첫 문장에서 말하지 말고 <b>뒤로</b> 빼요')}
+ if(!types.length)tips.push('후킹 유형이 안 보여요. 예) 손해형 "이거 모르고 쓰면 손해예요", 결과형 "이거 하나 바꿨는데 청소가 5분 컷이에요"');
+ if(types.length===1&&len<=26)tips.push('좋아요! 유형 2개를 섞으면 더 세져요. 예) 숫자형+손해형 "이 3가지 모르면 손해예요"');
+ return {s:Math.max(0,Math.min(100,s)),types,len,tips};
 }
-function renderScript(){
- const s=getScripts();const has=s.me.beats.length&&s.ref.beats.length;
- $('#scrEmpty').classList.toggle('hidden',!!has);$('#scrBody').classList.toggle('hidden',!has);
- if(!has)return;
- const r=scriptResult();
- const flow=f=>f.map(x=>`<span style="background:${ROLES[x].c}">${ROLES[x].n}</span>`).join('<em>→</em>');
- $('#flowRef').innerHTML=flow(r.fb);$('#flowMe').innerHTML=flow(r.fa);
- const beatsHtml=k=>s[k].beats.map((b,i)=>`<div class="beat"><select data-k="${k}" data-i="${i}" style="background:${ROLES[s[k].roles[i]].c}">${Object.entries(ROLES).map(([id,o])=>`<option value="${id}" ${id===s[k].roles[i]?'selected':''}>${o.n}</option>`).join('')}</select><span class="tx">${esc(b)}</span></div>`).join('');
- $('#beatsMe').innerHTML=beatsHtml('me');$('#beatsRef').innerHTML=beatsHtml('ref');
- $$('.beat select').forEach(sel=>sel.onchange=()=>{SC[sel.dataset.k].roles[+sel.dataset.i]=sel.value;renderScript();refreshSummaryScript()});
- // results
- const R=[];
- R.push([r.match>=80?'ok':r.match>=55?'warn':'bad',`${r.match>=80?'✅':'⚠️'} 흐름 일치 <b>${r.match}%</b> ${r.match>=80?'· 터진 대본이랑 순서가 거의 같아요':r.match>=55?'· 순서가 조금 달라요. 아래 흐름 비교를 봐요':'· 순서가 많이 달라요. 터진 대본 순서대로 다시 배치해봐요'}`]);
- const setA=new Set(s.me.roles),setB=new Set(s.ref.roles);
- const miss=[...setB].filter(x=>!setA.has(x)),extra=[...setA].filter(x=>!setB.has(x));
- if(miss.length)R.push(['warn',`⚠️ 터진 대본엔 있는데 내 대본엔 없어요: ${miss.map(x=>`<b>${ROLES[x].n}</b>`).join(', ')}`]);
- if(extra.length)R.push(['info',`ℹ️ 터진 대본엔 없는데 내 대본에만 있어요: ${extra.map(x=>`<b>${ROLES[x].n}</b>`).join(', ')}`]);
- const lastMe=s.me.roles[s.me.roles.length-1],lastRef=s.ref.roles[s.ref.roles.length-1];
- if(lastRef==='cta'&&lastMe!=='cta')R.push(['bad','❌ 마지막에 <b>댓글 유도</b>("나도" 남겨주세요 등)가 없어요. 터진 대본은 있어요.']);
- else if(lastMe==='cta')R.push(['ok','✅ 마지막에 댓글 유도가 있어요']);
- const len=t=>t.replace(/\s/g,'').length;const la=len(s.me.src),lb=len(s.ref.src);const ratio=la/Math.max(1,lb);
- R.push([ratio>1.25||ratio<0.75?'warn':'ok',`${ratio>1.25?'⚠️ 내 대본이 더 길어요':ratio<0.75?'⚠️ 내 대본이 더 짧아요':'✅ 길이가 비슷해요'} (내 거 ${la}자 / 터진 거 ${lb}자 · 덩어리 ${s.me.beats.length}개 / ${s.ref.beats.length}개)`]);
- const h1=len(s.me.beats[0]),h2=len(s.ref.beats[0]);
- R.push([h1>h2*1.5&&h1-h2>8?'warn':'ok',`${h1>h2*1.5&&h1-h2>8?'⚠️ 첫 후킹 문장이 터진 대본보다 길어요. 더 짧게 줄여봐요':'✅ 첫 후킹 길이가 비슷해요'} (내 거 ${h1}자 / 터진 거 ${h2}자)`]);
- const au=V.res&&V.res.au;if(au&&!au.none&&au.segs.length){const talk=au.segs.reduce((a,b)=>a+b[1]-b[0],0);R.push(['info',`ℹ️ 내 영상 말 빠르기: 1초에 약 <b>${f1(la/Math.max(1,talk))}글자</b> (말하는 시간 ${f1(talk)}초)`])}
- $('#scrRes').innerHTML=R.map(x=>`<li class="${x[0]}">${x[1]}</li>`).join('');
+function renderHook(){
+ const a=hookScore($('#hk-me').value),b=hookScore($('#hk-ref').value);
+ if(!a&&!b){$('#hookBody').innerHTML='<div class="note blue">③번에 <b>첫 문장</b>을 넣고 다시 체크하면 후킹 점수를 줘요.</div>';return}
+ const box=(h,lab,txt)=>h?`<div class="box"><b>${lab}</b><div class="hint" style="margin:2px 0 6px">"${esc(txt)}" · ${h.len}자</div><div class="sc2" style="color:${h.s>=80?'var(--ok)':h.s>=60?'var(--warn)':'var(--bad)'}">${h.s}점</div><div class="ty">${h.types.length?h.types.map(x=>`<span>${x}</span>`).join(''):'<span>유형 없음</span>'}</div>${h.tips.length?`<ul>${h.tips.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div>`:'';
+ $('#hookBody').innerHTML=`<div class="hk">${box(a,'⭐ 내 첫 문장',$('#hk-me').value.trim())}${box(b,'🔥 잘 된 영상 첫 문장',$('#hk-ref').value.trim())}</div><p class="hint">점수는 후킹 유형(손해형·결과형 등)이 들어갔는지, 3초 안에 읽히는 길이인지로 매긴 <b>참고용</b>이에요.</p>`;
 }
-function refreshSummaryScript(){if(V.res)renderVideo(true)}
-$('#s-me').addEventListener('change',()=>{if(V.res)renderVideo(true)});$('#s-ref').addEventListener('change',()=>{if(V.res)renderVideo(true)});
-$('#gptCopy').onclick=async()=>{const s=getScripts();const t=`쇼핑쇼츠 나레이션 대본 2개를 비교해줘.\n\n[잘 터진 영상 대본]\n${s.ref.src.trim()}\n\n[내 대본]\n${s.me.src.trim()}\n\n1) 터진 대본을 덩어리별로 역할(후킹/상황/고민/제품 소개/장점/주변 반응/가격/댓글 유도)을 표로 나눠줘.\n2) 내 대본도 같은 방식으로 나누고, 터진 대본과 순서·길이·말투가 다른 곳을 짚어줘.\n3) 터진 대본 구조를 그대로 따르도록 내 대본을 고쳐줘. 제품 내용은 내 대본 것을 유지해줘.`;const ok=await copyText(t);toast(ok?'복사했어요! ChatGPT에 붙여넣기 하세요':'복사가 안 됐어요')};
+$('#hk-me').addEventListener('change',()=>{if(!$('#vRes').classList.contains('hidden'))renderHook()});
+$('#hk-ref').addEventListener('change',()=>{if(!$('#vRes').classList.contains('hidden'))renderHook()});
 </script>
 </body>
 </html>
