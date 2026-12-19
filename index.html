@@ -296,7 +296,7 @@ function copyText(text, btn, done){ const ok = () => { const old = btn.textConte
 function faqHome(){
   if(!stage){
     const top = TOP.map(t=>FAQ.find(it=>it.q===t)).filter(Boolean);
-    return `<button class="ckgo" type="button" data-v="link"><span class="ce">✅</span><span><span class="ct">영상 올리기 전에 체크하기</span><span class="cd">채널별 링크·대가성 문구 · 체크리스트 · 썸네일 비교 · 영상 체크</span></span><span class="ca">›</span></button><div class="ask">지금 뭐 하다가 막혔어요? 👇</div><div class="askd">막힌 곳을 누르면 그 단계 질문만 모아서 보여드려요.</div><div class="stages">` + ST.map(s=>`<button class="stage" type="button" data-s="${s.id}"><span class="se">${s.e}</span><span class="st">${esc(s.t)}</span><span class="sd">${esc(s.d)}</span></button>`).join('') + `</div><div class="sec">🔥 다른 분들이 제일 많이 물어본 질문</div>` + top.map(it=>faqCard(it,'',false)).join('');
+    return `<button class="ckgo" type="button" data-v="link"><span class="ce">✅</span><span><span class="ct">영상 올리기 전에 체크하기</span><span class="cd">채널별 링크·대가성 문구 · 체크리스트 · 썸네일 비교</span></span><span class="ca">›</span></button><div class="ask">지금 뭐 하다가 막혔어요? 👇</div><div class="askd">막힌 곳을 누르면 그 단계 질문만 모아서 보여드려요.</div><div class="stages">` + ST.map(s=>`<button class="stage" type="button" data-s="${s.id}"><span class="se">${s.e}</span><span class="st">${esc(s.t)}</span><span class="sd">${esc(s.d)}</span></button>`).join('') + `</div><div class="sec">🔥 다른 분들이 제일 많이 물어본 질문</div>` + top.map(it=>faqCard(it,'',false)).join('');
   }
   const s = ST.find(x=>x.id===stage), [label, vf] = s.views[sub] || s.views[0];
   const ord = it => { const k = s.cats.findIndex(([n]) => n===catKey(it.cat)); return k<0 ? 99 : k; };
@@ -349,7 +349,7 @@ function render(){
   emptyEl.style.display = (raw && !any) ? 'block' : 'none';
 }
 function setTab(t){ tab = t; expanded = false; chip = t==='faq' ? 'top' : 'lec:1강'; document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on', b.dataset.t===t)); drawChips(); render(); }
-const CKV = ['link','check','thumb','video'];
+const CKV = ['link','check','thumb'];
 let ckPushed = false;
 function openCheck(v, push){ v = CKV.includes(v) ? v : 'link'; const f = $('ckFrame'); if(!f.getAttribute('src')) f.setAttribute('src', 'check/?embed=1&t=' + Date.now() + '#' + v); else { try { f.contentWindow.showTab(v); } catch(_){} } $('ckPanel').classList.add('on'); $('ckPanel').setAttribute('aria-hidden','false'); document.body.classList.add('ck-open'); if(push !== false){ const u = new URL(location.href); u.searchParams.set('tab','check'); u.searchParams.set('v', v); u.hash=''; history.pushState({ck:1}, '', u); ckPushed = true; } }
 function hideCheck(){ $('ckPanel').classList.remove('on'); $('ckPanel').setAttribute('aria-hidden','true'); document.body.classList.remove('ck-open'); }
